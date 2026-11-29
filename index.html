@@ -86,6 +86,30 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:4px 6px;t
 .act{text-align:left}.act h2{margin:0 0 4px}.arow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #00000014}.arow:last-child{border-bottom:0}
 .ar1{font-weight:700;font-size:16px;word-break:break-word}.ar2{font-size:13px;color:#8a7a82;margin-top:2px}.amt{font-weight:700;font-size:17px;white-space:nowrap}.amt.p{color:#2e9e5b}.amt.n{color:#e0675a}
 body.dark .arow{border-bottom-color:#ffffff22}body.dark .amt.p{color:#7ad9a0}body.dark .amt.n{color:#f09a8f}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.tile{background:var(--n);border-radius:18px;padding:12px;text-align:center}.tile.wide{grid-column:1/3}
+.te{font-size:24px}.tv{font-size:28px;font-weight:800;color:var(--d);line-height:1.2}.tl{font-size:13px;opacity:.75}
+.bars{display:flex;gap:6px;align-items:stretch;margin-top:8px}.bc{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bv{font-size:11px;height:16px;font-weight:700;color:var(--d)}.bup{height:64px;display:flex;align-items:flex-end;width:100%;justify-content:center}.bdn{height:64px;display:flex;align-items:flex-start;width:100%;justify-content:center;border-top:2px dashed #00000022}
+.bar{width:70%;max-width:30px}.bar.p{background:var(--a);border-radius:10px 10px 3px 3px}.bar.n{background:#e8837a;border-radius:3px 3px 10px 10px}.bc.today .bl{font-weight:800;color:var(--d)}.bl{font-size:11px;margin-top:4px;opacity:.8}
+.meter{position:relative;height:18px;background:var(--n);border-radius:12px;overflow:hidden;margin:8px 0 4px}.mf{height:100%;background:var(--a);border-radius:12px}.mk{position:absolute;top:0;bottom:0;width:2px;background:#00000033}
+.dots{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}.dot{width:20px;height:20px;border-radius:50%;background:var(--n);display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#00000044}.dot.on{background:var(--a);color:#fff}
+body.dark .bdn{border-top-color:#ffffff33}
+:root{scroll-behavior:smooth}
+.btn,.b,.tab,.chip,.dbtn{transition:transform .12s ease,background-color .25s ease,color .25s ease,opacity .2s ease,box-shadow .2s ease}
+.btn:active,.b:active,.tab:active,.chip:active{transform:scale(.95)}
+.card,.sec{transition:background-color .3s ease,box-shadow .3s ease}
+@keyframes fup{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes popn{0%{transform:scale(.8);opacity:.4}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes gy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spn{to{transform:rotate(360deg)}}
+#app.anim>*{animation:fup .32s ease both}#app.anim>*:nth-child(2){animation-delay:.04s}#app.anim>*:nth-child(3){animation-delay:.08s}#app.anim>*:nth-child(4){animation-delay:.12s}#app.anim>*:nth-child(5){animation-delay:.16s}#app.anim>*:nth-child(n+6){animation-delay:.2s}
+.score.pop{animation:popn .45s ease}
+#app.anim .bar.p{transform-origin:bottom;animation:gy .55s ease both .15s}#app.anim .bar.n{transform-origin:top;animation:gy .55s ease both .15s}
+.mf{transition:width .6s ease}.arow{transition:background-color .2s}
+.spin{width:30px;height:30px;margin:6px auto;border:4px solid var(--n);border-top-color:var(--a);border-radius:50%;animation:spn .8s linear infinite}
+.danger h2{color:#c9574b}.dbtn.on{background:#e0675a;color:#fff}.dbtn:disabled{opacity:.45}
+.chips,.tabs{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div id="app"></div>
 <script>
 var B='https://rngxbgkmblffnhqbjper.supabase.co',K='sb_publishable_MU7oCVTgvfStfDm_xkVy9w_kvgaYkyo';
@@ -177,9 +201,10 @@ function $(i){return document.getElementById(i)}
 function dayKey(){return st.settings.last_day}
 function stats(a){var t=score(a),rows=st.days.filter(function(x){return x.animal===a}).map(function(x){return{day:x.day,s:x.final_score}});rows.unshift({day:dayKey()+' (today)',s:t});var today=new Date(dayKey()+'T00:00:00Z');function sum(n){var from=new Date(today.getTime()-(n-1)*864e5),tot=t;st.days.filter(function(x){return x.animal===a}).forEach(function(x){if(new Date(x.day+'T00:00:00Z')>=from)tot+=x.final_score});return tot}
  var gold=rows.filter(function(r){return r.s>=100}).length;return{rows:rows.slice(0,7),w:sum(7),m:sum(30),gold:gold}}
-function draw(){var app=$('app');app.innerHTML='';applyTheme();iosHint(app);
+var lastKey='';
+function draw(){var app=$('app');app.innerHTML='';var ak=(st.view||'')+'|'+(st.cur||'')+'|'+(st.lid||'')+'|'+(sess?1:0)+(st.profile?1:0);if(ak!==lastKey){app.className='anim';lastKey=ak}else app.className='';applyTheme();iosHint(app);
  if(!sess){return drawAuth(app)}
- if(!st.profile){app.appendChild(h('div',{class:'card center',text:st.err||'loading...'}));return}
+ if(!st.profile){app.appendChild((st.err?h('div',{class:'card center',text:st.err}):h('div',{class:'card center'},[h('div',{class:'spin'}),h('div',{class:'sm',text:'loading...'})])));return}
  if(!st.profile.approved){app.appendChild(h('div',{class:'card center'},[h('h1',{text:'Account blocked'}),h('button',{class:'btn ghost',on:{click:out},text:'Sign out'})]));return}
  var has=!!curLink();if(!has&&(st.view==='main'||st.view==='stats'||st.view==='rewards'))st.view='links';
  if(has){var strip=h('div',{class:'chips'});accepted().forEach(function(k){var nm=other(k),short=nm,dir=twoWay()?(k.giver_id===me()?'You rate \u02C6> \u2083 <\u02C6':'Rates you \u0AEE\uA4B0\u0F80\u0F72\u2229\u00B4 \u1D55 `\u2229\uA4B1\u0F80\u0F72\u10D0'):(giver()?'\uD83D\uDC3E Pet':'\uD83E\uDDD1 Owner');var c=h('button',{class:'chip'+(k.id===st.lid?' on':''),title:nm,on:{click:function(){if(k.id===st.lid)return;pref.lid=k.id;savePref();st.lid=k.id;call('POST','/rest/v1/rpc/set_active_link',{l:st.lid}).catch(function(){}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}},[h('span',{class:'cd',text:dir}),h('span',{class:'cn',text:short})]);strip.appendChild(c)});app.appendChild(strip);setTimeout(function(){var o=strip.querySelector('.on');if(o)strip.scrollLeft=o.offsetLeft-12},0);
@@ -202,9 +227,9 @@ function drawAuth(app){var mode='in';var em=h('input',{type:'email',placeholder:
  var sw=h('button',{class:'btn ghost',style:'width:100%;margin-top:8px',text:'Create account instead',on:{click:function(){mode=mode==='in'?'up':'in';go.textContent=mode==='in'?'Sign in':'Create account';sw.textContent=mode==='in'?'Create account instead':'I have an account';rs.style.display=mode==='in'?'none':'block'}}});
  app.appendChild(h('div',{class:'card'},[h('h1',{text:'\uD83D\uDC30\uD83D\uDC36\uD83D\uDC31 Points'}),h('p',{class:'sm',text:'Sign in, or create an account and choose if you are an Owner, a Pet, or Both.'}),em,h('div',{style:'height:8px'}),pw,rs,er,go,sw]))}
 function out(){setSess(null);st.profile=null;st.counters=null;draw()}
-function drawMain(app){evCards(app);var a=st.cur,c=cinfo(a),sc=c.score,live=c.streak+(sc>=50?1:0),sg=stage(live);
+function drawMain(app){evCards(app);var a=st.cur,c=cinfo(a),sc=c.score,_z=(window._ls=window._ls||{}),_y=setTimeout(function(){window._ls[a]=sc},0),live=c.streak+(sc>=50?1:0),sg=stage(live);
  var b=h('div',{class:'badges'});b.appendChild(h('span',{text:sg[0]+' '+a+' ('+sg[1]+')'}));var ev0=st.events.filter(function(e){return e.animal===a});if(ev0.some(function(e){return e.kind==='high'}))b.appendChild(h('span',{text:'\uD83D\uDE07 Angelic!'}));if(ev0.some(function(e){return e.kind==='low'}))b.appendChild(h('span',{text:'\uD83D\uDE08 Naughty!'}));if(live>0)b.appendChild(h('span',{text:'\uD83D\uDD25 '+live+' day streak'}));if(live>=3)b.appendChild(h('span',{text:'\uD83C\uDFC5 3+'}));if(live>=7)b.appendChild(h('span',{text:'\uD83C\uDFC5 7+'}));if(live>=30)b.appendChild(h('span',{text:'\uD83C\uDFC6 30+'}));if(sc>=100)b.appendChild(h('span',{text:'\uD83C\uDF1F golden day'}));
- var card=h('div',{class:'card'},[h('h1',{text:EM[a]+' '+a+' points'}),h('div',{class:'score',text:String(sc)}),h('div',{class:'label',text:(sc>=50?'good ':'bad ')+a}),b]);var ctl=card;
+ var card=h('div',{class:'card'},[h('h1',{text:EM[a]+' '+a+' points'}),h('div',{class:'score'+(window._ls&&window._ls[a]!==undefined&&window._ls[a]!==sc?' pop':''),text:String(sc)}),h('div',{class:'label',text:(sc>=50?'good ':'bad ')+a}),b]);var ctl=card;
  if(giver()&&isFree())ctl.appendChild(h('div',{class:'sm',text:'Free day from ratings. No changes today.'}));
  if(giver()&&!isFree()){ctl.appendChild(h('input',{id:'reason',placeholder:'reason (optional), e.g. studied'}));var ng=h('div',{class:'g'}),pg=h('div',{class:'g'});[1,10,50,100].forEach(function(s){ng.appendChild(h('button',{class:'b neg',on:{click:function(){change(-s)}},text:'-'+s}));pg.appendChild(h('button',{class:'b pos',on:{click:function(){change(s)}},text:'+'+s}))});ctl.appendChild(ng);ctl.appendChild(pg)}
  else ctl.appendChild(h('div',{class:'sm',text:'Pet: you can see the points from '+(curLink()?other(curLink()):'your Owner')+', only the Owner can change them.'}));
@@ -254,8 +279,27 @@ function evCards(app){
    else box.appendChild(h('div',{class:'sm',text:'The Owner will choose a small reward.'}))}
   app.appendChild(box)})}
 function ago(t){var s=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/1000));if(s<45)return'just now';var m=Math.round(s/60);if(m<60)return m+'m ago';var hr=Math.round(m/60);return hr<24?hr+'h ago':Math.round(hr/24)+'d ago'}
-function drawStats(app){var a=st.cur,s=stats(a),c=cinfo(a);var t=h('table');t.appendChild(h('tr',{},[h('th',{text:'Day'}),h('th',{text:'Final points'})]));s.rows.forEach(function(r){t.appendChild(h('tr',{},[h('td',{text:r.day}),h('td',{text:String(r.s)+(r.s>=100?' \uD83C\uDF1F':'')})]))});
- app.appendChild(h('div',{class:'sec'},[h('h2',{text:EM[a]+' '+a+' stats'}),h('p',{text:'Last 7 days total: '+s.w}),h('p',{text:'Last 30 days total: '+s.m}),h('p',{text:'Golden days (100+): '+s.gold}),h('p',{text:'Streak: '+(c.streak+(c.score>=50?1:0))+' days (best '+Math.max(c.best_streak,c.streak+(c.score>=50?1:0))+')'}),t,h('p',{class:'sm',text:'Points reset to 0 every day at midnight in '+st.settings.tz+'. The last points of each day are saved here before the reset.'})]))}
+function drawStats(app){var a=st.cur,s=stats(a),c=cinfo(a);var live=c.streak+(c.score>=50?1:0),best=Math.max(c.best_streak,live);
+ var map={};s.rows.forEach(function(r){map[r.day.slice(0,10)]=r.s});var tk=dayKey()||new Date().toISOString().slice(0,10),t0=new Date(tk+'T00:00:00Z');
+ function dk(i){return new Date(t0.getTime()-i*864e5).toISOString().slice(0,10)}
+ var WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ var tiles=h('div',{class:'tiles'},[
+  h('div',{class:'tile'},[h('div',{class:'te',text:'\uD83D\uDD25'}),h('div',{class:'tv',text:String(live)}),h('div',{class:'tl',text:'day streak'})]),
+  h('div',{class:'tile'},[h('div',{class:'te',text:'\uD83C\uDFC6'}),h('div',{class:'tv',text:String(best)}),h('div',{class:'tl',text:'best streak'})]),
+  h('div',{class:'tile'},[h('div',{class:'te',text:'\uD83D\uDCC5'}),h('div',{class:'tv',text:(s.w>0?'+':'')+s.w}),h('div',{class:'tl',text:'last 7 days'})]),
+  h('div',{class:'tile'},[h('div',{class:'te',text:'\uD83D\uDDD3\uFE0F'}),h('div',{class:'tv',text:(s.m>0?'+':'')+s.m}),h('div',{class:'tl',text:'last 30 days'})]),
+  h('div',{class:'tile wide'},[h('div',{class:'te',text:'\uD83C\uDF1F'}),h('div',{class:'tv',text:String(s.gold)}),h('div',{class:'tl',text:'golden days (100+)'})])]);
+ var vals=[],mx=10;for(var i=6;i>=0;i--){var v=map[dk(i)];vals.push({i:i,v:v});if(v!==undefined)mx=Math.max(mx,Math.abs(v))}
+ var bars=h('div',{class:'bars'});vals.forEach(function(o){var v=o.v,H=64,ph=0,nh=0;if(v>0)ph=Math.max(4,Math.round(v/mx*H));if(v<0)nh=Math.max(4,Math.round(-v/mx*H));
+  var d=new Date(t0.getTime()-o.i*864e5);
+  bars.appendChild(h('div',{class:'bc'+(o.i===0?' today':'')},[h('div',{class:'bv',text:v===undefined?'':(v>0?'+':'')+v}),h('div',{class:'bup'},[h('div',{class:'bar p',style:'height:'+ph+'px'})]),h('div',{class:'bdn'},[h('div',{class:'bar n',style:'height:'+nh+'px'})]),h('div',{class:'bl',text:o.i===0?'today':WD[d.getUTCDay()]})]))});
+ var dots=h('div',{class:'dots'});for(var j=13;j>=0;j--){var dv=map[dk(j)];var good=dv!==undefined&&dv>=50;dots.appendChild(h('span',{class:'dot'+(good?' on':''),text:good?'\u2665':'\u00b7'}))}
+ var sc=c.score,pct=Math.max(0,Math.min(100,sc));var meter=h('div',{class:'meter'},[h('div',{class:'mf',style:'width:'+pct+'%'}),h('i',{class:'mk',style:'left:50%'}),h('i',{class:'mk',style:'left:99%'})]);
+ var mt=sc>=100?'Golden day! \uD83C\uDF1F':(sc>=50?'Good day! '+(100-sc)+' to golden':(50-sc)+' more points for a good day');
+ app.appendChild(h('div',{class:'sec stat'},[h('h2',{text:EM[a]+' '+a+' stats'}),tiles]));
+ app.appendChild(h('div',{class:'sec stat',style:'margin-top:12px'},[h('h2',{text:'Last 7 days'}),bars,h('p',{class:'sm',text:'Final points each day. Bars up are good, bars down are bad.'})]));
+ app.appendChild(h('div',{class:'sec stat',style:'margin-top:12px'},[h('h2',{text:'Today'}),meter,h('div',{class:'sm',style:'display:flex;justify-content:space-between'},[h('span',{text:'0'}),h('span',{text:'50 good'}),h('span',{text:'100 \uD83C\uDF1F'})]),h('p',{style:'margin:8px 0 0;font-weight:700',text:sc+' points \u00b7 '+mt})]));
+ app.appendChild(h('div',{class:'sec stat',style:'margin-top:12px'},[h('h2',{text:'Good days, last 14'}),dots,h('p',{class:'sm',text:'A heart means 50+ points that day. Points reset to 0 every day at midnight in '+st.settings.tz+'; the last points of each day are saved here.'})]))}
 function drawRewards(app){var a=st.cur,sc=score(a);var sec=h('div',{class:'sec'},[h('h2',{text:'Rewards for '+a+' (now '+sc+')'})]);var list=st.rewards.filter(function(r){return r.animal==='any'||r.animal===a});if(!list.length)sec.appendChild(h('p',{class:'sm',text:'No rewards yet.'+(giver()?' Add one below.':'')}));
  list.forEach(function(r){var ok=sc>=r.threshold;var row=h('div',{class:'row'+(ok?'':' lock'),style:'align-items:center'},[h('div',{style:'flex:1',text:(ok?'\uD83C\uDF81 ':'\uD83D\uDD12 ')+r.title+' ('+r.threshold+' points)'})]);if(giver())row.appendChild(h('button',{class:'btn ghost',text:'delete',on:{click:function(){call('POST','/rest/v1/rpc/delete_reward',{rid:r.id}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}}));sec.appendChild(row)});
  if(giver()){var t=h('input',{placeholder:'reward, e.g. movie night'}),n=h('input',{type:'number',placeholder:'points needed',value:'100'}),sel=h('select',{},[h('option',{value:'any',text:'any pet'})].concat(vis().map(function(x){return h('option',{value:x,text:x})})));sec.appendChild(h('div',{style:'margin-top:10px'},[t,h('div',{style:'height:6px'}),n,h('div',{style:'height:6px'}),sel,h('button',{class:'btn',style:'margin-top:8px;width:100%',text:'Add reward',on:{click:function(){if(!t.value.trim())return;call('POST','/rest/v1/rpc/add_reward',{l:st.lid,t:t.value,th:parseInt(n.value||'100',10),a:sel.value}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}})]))}
@@ -277,7 +321,16 @@ function drawSet(app){var a=st.cur;
  app.appendChild(h('div',{class:'sec'},[h('h2',{text:'Theme for '+a}),th,h('div',{style:'height:8px'}),snd,h('div',{style:'height:8px'}),nt,h('div',{style:'height:8px'}),dm]));app.appendChild(pal);var wpc=webPushCard();if(wpc)app.appendChild(wpc);
  var acc=h('div',{class:'sec'},[h('h2',{text:'Account: '+sess.email}),h('p',{class:'sm',text:'My role. Both means you and everyone you are linked to rate each other, each way with its own points. You can switch to Both any time. Switching to Owner or Pet needs no links:'})]);var mr=h('select',{},[h('option',{value:'viewer',text:'Pet (sees points only)'}),h('option',{value:'giver',text:'Owner (changes points)'}),h('option',{value:'both',text:'Both (rate and be rated)'})]);mr.value=st.profile.role;mr.addEventListener('change',function(){call('POST','/rest/v1/rpc/set_my_role',{new_role:mr.value}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})});acc.appendChild(mr);
 var ni=h('input',{type:'text',maxlength:'20',placeholder:'nickname (optional)',value:st.profile.nick||'',autocomplete:'off'});acc.appendChild(h('p',{class:'sm',style:'margin-top:12px',text:'My nickname. Other people see this instead of your email. Up to 20 characters. Leave it empty to show the start of your email.'}));acc.appendChild(ni);acc.appendChild(h('button',{class:'btn',style:'margin-top:8px',text:'Save nickname',on:{click:function(){call('POST','/rest/v1/rpc/set_nick',{n:ni.value}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}}));
- acc.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px',text:'Sign out',on:{click:out}}));app.appendChild(acc)}
+ acc.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px',text:'Sign out',on:{click:out}}));app.appendChild(acc);
+ var dz=h('div',{class:'sec danger',style:'margin-top:12px'},[h('h2',{text:'Delete account'})]);
+ if(!st.delAsk){dz.appendChild(h('p',{class:'sm',text:'Permanently removes your account and everything in it.'}));dz.appendChild(h('button',{class:'btn ghost dbtn',text:'Delete account',on:{click:function(){st.delAsk=true;st.delTxt='';st.delErr='';draw()}}}))}
+ else{dz.appendChild(h('p',{style:'margin:6px 0',text:'This deletes your account, your nickname, every link you are in (including the points, reasons, history and rewards shared with the people you are linked to), and your notification settings. The people you were linked to keep their own accounts, but the link with you disappears for them too. Animals you made stay for everyone. This cannot be undone.'}));
+  var ci=h('input',{type:'text',placeholder:'type DELETE to confirm',autocomplete:'off',autocapitalize:'characters',value:st.delTxt||''});var go=h('button',{class:'btn dbtn on',style:'margin-top:8px;width:100%',text:'Yes, delete my account forever'});go.disabled=(st.delTxt||'').trim().toUpperCase()!=='DELETE';
+  ci.addEventListener('input',function(){st.delTxt=ci.value;go.disabled=ci.value.trim().toUpperCase()!=='DELETE'});
+  go.addEventListener('click',function(){if(go.disabled)return;go.disabled=true;go.textContent='Deleting...';call('POST','/rest/v1/rpc/delete_account',{}).then(function(){st.delAsk=false;try{localStorage.clear()}catch(e){}out();alert('Your account was deleted.')}).catch(function(e){st.delErr=e.message;draw()})});
+  dz.appendChild(ci);dz.appendChild(go);if(st.delErr)dz.appendChild(h('p',{class:'sm',style:'color:#e0675a',text:st.delErr}));
+  dz.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px;width:100%',text:'Cancel',on:{click:function(){st.delAsk=false;draw()}}}))}
+ app.appendChild(dz)}
 
 var VAPID='BGjyDclCTl5Ka0UBW6D8dceUrBO5CSyWNwXgdmerFNloqzBJ3OJBUe9fjOQVs6-sAf8CnBu1sMe8EyqqXAPqpDM';
 function pwaHost(){return /github\.io$/.test(location.hostname)||location.protocol==='file:'}
