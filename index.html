@@ -126,6 +126,29 @@ body.dark .bdn{border-top-color:#ffffff33}
 .rq{background:var(--n);border-radius:14px;padding:10px;margin:8px 0}.lnk{color:#2b6fd6;text-decoration:underline;font-weight:700;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-weight:700}body.dark .lnk{color:#8fb8ff}
 .agree{text-align:left;display:flex;gap:8px;align-items:flex-start;margin:10px 0;font-size:14px;line-height:1.4}.agree input{width:20px;height:20px;margin-top:1px;flex:none}
 .csvt{width:100%;height:120px;margin-top:8px;font-size:12px}
+
+/* v28 cute */
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ctext x='14' y='40' font-size='22' opacity='.07'%3E%F0%9F%90%BE%3C/text%3E%3Ctext x='74' y='100' font-size='18' opacity='.06'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E");background-attachment:fixed}
+.hello{display:flex;align-items:center;gap:12px;margin:2px 4px 14px}.hello .hs{font-size:13px;opacity:.7;line-height:1.1}.hello .hn{font-size:24px;font-weight:800;color:var(--d);line-height:1.15;word-break:break-word}.hello .av{box-shadow:0 4px 12px #0002;border:3px solid #fff}
+.card,.sec{border-radius:30px;box-shadow:0 10px 28px #0000001a;border:2px solid #ffffffcc;background:linear-gradient(180deg,#fffffff2,#ffffffd0)}
+.sec{border-radius:24px}
+@supports (color:color-mix(in srgb,red,blue)){.card,.sec{box-shadow:0 10px 28px color-mix(in srgb,var(--a) 24%,transparent)}.score{text-shadow:0 5px 0 color-mix(in srgb,var(--a) 25%,transparent)}}
+body.dark .card,body.dark .sec{background:#ffffff14;border-color:#ffffff1a}
+.score{letter-spacing:-2px}
+.label{letter-spacing:.3px}
+.badges span{border-radius:999px;padding:5px 12px;font-weight:700}
+.b{border-radius:22px;box-shadow:0 5px 0 #00000020;transition:transform .1s,box-shadow .1s}.b:active{transform:translateY(4px) scale(.98);box-shadow:0 1px 0 #00000020}
+.pos{background:linear-gradient(180deg,var(--a),var(--d))}
+.btn{border-radius:999px;padding:12px 18px;box-shadow:0 3px 0 #0000001c}.btn:active{transform:translateY(2px);box-shadow:none}.btn.ghost{box-shadow:none;border:2px solid #0000000d}
+.tab{border-radius:999px}.chip{border-radius:22px}.tab.on,.chip.on{box-shadow:0 4px 12px #0003}
+input,select,textarea{border-radius:18px;border:2px solid #f0dfe6;transition:border-color .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px #ffffff,0 0 0 6px var(--a)}
+.sec h2{font-size:18px;letter-spacing:.2px}.sec h2::before{content:'\1F43E ';font-size:.85em;opacity:.7}
+.rq,.invc{border-radius:22px}.chips{padding:6px 6px 16px;margin-bottom:-4px}
+.heartfx{position:fixed;z-index:20;pointer-events:none;font-size:26px;animation:heartup .9s ease-out forwards}
+@keyframes heartup{0%{opacity:0;transform:translateY(0) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.4) rotate(12deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.stage{animation:bob 4.5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}.heartfx{animation-duration:.01s}}
 </style></head><body><div id="app"></div>
 <script>
 var B='https://rngxbgkmblffnhqbjper.supabase.co',K='sb_publishable_MU7oCVTgvfStfDm_xkVy9w_kvgaYkyo';
@@ -225,6 +248,7 @@ function draw(){var app=$('app');app.innerHTML='';var ak=(st.view||'')+'|'+(st.c
  if(!sess){return drawAuth(app)}
  if(!st.profile){app.appendChild((st.err?h('div',{class:'card center',text:st.err}):h('div',{class:'card center'},[h('div',{class:'spin'}),h('div',{class:'sm',text:'loading...'})])));return}
  if(!st.profile.approved){app.appendChild(h('div',{class:'card center'},[h('h1',{text:'Account blocked'}),h('button',{class:'btn ghost',on:{click:out},text:'Sign out'})]));return}
+ var gn=st.profile.nick||String(st.profile.email||'').split('@')[0]||'friend';app.appendChild(h('div',{class:'hello'},[avEl(st.profile,40),h('div',{class:'hi'},[h('div',{class:'hs',text:'Hello,'}),h('div',{class:'hn',text:gn+' \uD83D\uDC4B'})])]));
  var has=!!curLink();if(!has&&(st.view==='main'||st.view==='stats'||st.view==='rewards'))st.view='links';
  if(has){var strip=h('div',{class:'chips'});accepted().forEach(function(k){var nm=other(k),short=nm,dir=twoWay()?(k.giver_id===me()?'You rate \u02C6> \u2083 <\u02C6':'Rates you \u0AEE\uA4B0\u0F80\u0F72\u2229\u00B4 \u1D55 `\u2229\uA4B1\u0F80\u0F72\u10D0'):(giver()?'\uD83D\uDC3E Pet':'\uD83E\uDDD1 Owner');var c=h('button',{class:'chip'+(k.id===st.lid?' on':''),title:nm,on:{click:function(){if(k.id===st.lid)return;pref.lid=k.id;savePref();st.lid=k.id;call('POST','/rest/v1/rpc/set_active_link',{l:st.lid}).catch(function(){}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}},[h('span',{style:'display:flex;align-items:center;gap:8px'},[avOf(k.giver_id===me()?k.viewer_id:k.giver_id,30),h('span',{style:'min-width:0;display:block'},[h('span',{class:'cd',text:dir}),h('span',{class:'cn',text:short})])])]);strip.appendChild(c)});app.appendChild(strip);setTimeout(function(){var o=strip.querySelector('.on');if(o)strip.scrollLeft=o.offsetLeft-12},0);
   var tabs=h('div',{class:'tabs'});shown().forEach(function(a){tabs.appendChild(h('button',{class:'tab'+(a===st.cur&&st.view==='main'?' on':''),on:{click:function(){st.cur=a;st.view='main';draw()}},text:EM[a]+' '+a}))});tabs.appendChild(h('button',{class:'tab cz'+(st.view==='custom'?' on':''),on:{click:function(){st.view='custom';st.edit=false;draw()}},text:'\uD83C\uDFA8 Customize'}));app.appendChild(tabs)}
@@ -461,15 +485,15 @@ var INVBASE='https://makiolovelace-creator.github.io/';
 try{var _iq=new URLSearchParams(location.search).get('invite');if(_iq){localStorage.setItem('bp_invite',_iq.toUpperCase().replace(/[^A-Z0-9]/g,''));if(history.replaceState)history.replaceState(null,'',location.pathname)}}catch(e){}
 function pendInv(){try{return localStorage.getItem('bp_invite')||''}catch(e){return ''}}
 function clrInv(){try{localStorage.removeItem('bp_invite')}catch(e){}st.joinCode='';st.joinPrev=null}
-function rname(r){return r==='viewer'?'Pet':'Owner'}
-function remoji(r){return r==='viewer'?'\uD83D\uDC3E':'\uD83E\uDDD1'}
+function rname(r){return r==='viewer'?'Pet':r==='both'?'Both':'Owner'}
+function remoji(r){return r==='viewer'?'\uD83D\uDC3E':r==='both'?'\uD83E\uDD1D':'\uD83E\uDDD1'}
 function fmtCode(c){return c.slice(0,4)+' '+c.slice(4)}
-function invCard(p,code){var other=p.you_role==='viewer'?'Owner':'Pet';return h('div',{class:'invc'},[h('div',{class:'inve',text:'\uD83D\uDC8C'}),avEl({avatar:p.avatar,nick:p.inviter},60),h('div',{class:'invt',text:p.inviter+' invited you'}),h('div',{class:'invr',text:'You will be '+(p.you_role==='viewer'?'a':'an')+' '+remoji(p.you_role)+' '+rname(p.you_role)}),h('div',{class:'sm',text:p.inviter+' is the '+other+'. Code '+fmtCode(code)})])}
+function invCard(p,code){var other=p.you_role==='viewer'?'Owner':'Pet';return h('div',{class:'invc'},[h('div',{class:'inve',text:'\uD83D\uDC8C'}),avEl({avatar:p.avatar,nick:p.inviter},60),h('div',{class:'invt',text:p.inviter+' invited you'}),h('div',{class:'invr',text:'You will be '+(p.you_role==='giver'?'an':'a')+' '+remoji(p.you_role)+' '+rname(p.you_role)+(p.you_role==='both'?' (you rate each other)':'')}),h('div',{class:'sm',text:(p.you_role==='both'?p.inviter+' is Both too':p.inviter+' is the '+other)+'. Code '+fmtCode(code)})])}
 function drawInvite(app){
  var me=st.profile.role,r=st.invRole||(me==='viewer'?'giver':'viewer');if(me==='giver')r='viewer';if(me==='viewer')r='giver';
  var sec=h('div',{class:'sec'},[h('h2',{text:'Invite someone'})]);
  sec.appendChild(h('p',{class:'sm',text:'Make a code (and QR) for a person. They see who invited them and which role they get, then join. No emails needed.'}));
- if(me==='both'){var row=h('div',{class:'grow'},[['viewer','\uD83D\uDC3E They are the Pet'],['giver','\uD83E\uDDD1 They are the Owner']].map(function(x){return h('button',{class:'btn'+(r===x[0]?'':' ghost'),style:'flex:1;padding:8px 4px;font-size:13px',text:x[1],on:{click:function(){st.invRole=x[0];st.inv=null;draw()}}})}));sec.appendChild(row)}
+ if(me==='both'){var row=h('div',{class:'grow'},[['viewer','\uD83D\uDC3E They are the Pet'],['giver','\uD83E\uDDD1 They are the Owner'],['both','\uD83E\uDD1D Both (rate each other)']].map(function(x){return h('button',{class:'btn'+(r===x[0]?'':' ghost'),style:'flex:1;padding:8px 4px;font-size:12px',text:x[1],on:{click:function(){st.invRole=x[0];st.inv=null;draw()}}})}));sec.appendChild(row);if(r==='both')sec.appendChild(h('p',{class:'sm',text:'You and the person you invite rate each other. They become a Both account too.'}))}
  else sec.appendChild(h('p',{class:'sm',text:'The person you invite becomes '+(r==='viewer'?'the \uD83D\uDC3E Pet':'the \uD83E\uDDD1 Owner')+' and you are '+(r==='viewer'?'the Owner.':'the Pet.')}));
  if(st.inv&&st.inv.role===r){var u=INVBASE+'?invite='+st.inv.code;var box=h('div',{class:'invbox'},[h('div',{class:'invcode',text:fmtCode(st.inv.code)})]);var qd=h('div',{class:'qrd'});try{var q=qrcode(0,'M');q.addData(u);q.make();qd.innerHTML=q.createSvgTag({cellSize:6,margin:3,scalable:true})}catch(e){qd.textContent=u}box.appendChild(qd);box.appendChild(h('div',{class:'sm',text:'Scan it with the phone camera, or type the code in the app. Works for 7 days, once.'}));sec.appendChild(box);
   var msg='Join me on Points! Code: '+fmtCode(st.inv.code)+' '+u;
@@ -516,4 +540,6 @@ function lkSetup(keep){var old=lkGet();function first(msg){lkShow(pinPad('Choose
 try{if(window.PublicKeyCredential&&PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable)PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function(v){window._bio=!!v;if(v&&sess&&st.view==='set')draw()}).catch(function(){})}catch(e){}
 document.addEventListener('visibilitychange',function(){if(document.hidden){lkHid=Date.now()}else if(lkGet()&&lkHid&&Date.now()-lkHid>15000){lkShowPad()}});
 if(lkGet())lkShowPad();
+
+document.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('.b');if(!b)return;var pos=b.className.indexOf('pos')>=0;var r=b.getBoundingClientRect();var el=document.createElement('div');el.className='heartfx';el.textContent=pos?['\uD83D\uDC96','\u2728','\uD83D\uDC97','\uD83C\uDF1F'][Math.floor(Math.random()*4)]:'\uD83E\uDD7A';el.style.left=(r.left+r.width/2-13+(Math.random()*30-15))+'px';el.style.top=(r.top-6)+'px';document.body.appendChild(el);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},1000)}catch(x){}},true);
 </script></body></html>
