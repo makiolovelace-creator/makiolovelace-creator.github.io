@@ -103,7 +103,7 @@ body.dark .bdn{border-top-color:#ffffff33}
 @keyframes gy{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes spn{to{transform:rotate(360deg)}}
 #app.anim>*{animation:fup .32s ease both}#app.anim>*:nth-child(2){animation-delay:.04s}#app.anim>*:nth-child(3){animation-delay:.08s}#app.anim>*:nth-child(4){animation-delay:.12s}#app.anim>*:nth-child(5){animation-delay:.16s}#app.anim>*:nth-child(n+6){animation-delay:.2s}
-.score.pop{animation:popn .45s ease}
+.score.spop{animation:popn .45s ease}
 #app.anim .bar.p{transform-origin:bottom;animation:gy .55s ease both .15s}#app.anim .bar.n{transform-origin:top;animation:gy .55s ease both .15s}
 .mf{transition:width .6s ease}.arow{transition:background-color .2s}
 .spin{width:30px;height:30px;margin:6px auto;border:4px solid var(--n);border-top-color:var(--a);border-radius:50%;animation:spn .8s linear infinite}
@@ -307,7 +307,7 @@ function drawAuth(app){var mode='in';var em=h('input',{type:'email',placeholder:
 function out(){setSess(null);st.profile=null;st.counters=null;draw()}
 function drawMain(app){evCards(app);var a=st.cur,c=cinfo(a),sc=c.score,_z=(window._ls=window._ls||{}),_y=setTimeout(function(){window._ls[a]=sc},0),live=c.streak+(sc>=50?1:0),sg=stage(live);
  var b=h('div',{class:'badges'});b.appendChild(h('span',{text:sg[0]+' '+a+' ('+sg[1]+')'}));var ev0=st.events.filter(function(e){return e.animal===a});if(ev0.some(function(e){return e.kind==='high'}))b.appendChild(h('span',{text:'\uD83D\uDE07 Angelic!'}));if(ev0.some(function(e){return e.kind==='low'}))b.appendChild(h('span',{text:'\uD83D\uDE08 Naughty!'}));if(live>0)b.appendChild(h('span',{text:'\uD83D\uDD25 '+live+' day streak'}));if(live>=3)b.appendChild(h('span',{text:'\uD83C\uDFC5 3+'}));if(live>=7)b.appendChild(h('span',{text:'\uD83C\uDFC5 7+'}));if(live>=30)b.appendChild(h('span',{text:'\uD83C\uDFC6 30+'}));if(sc>=100)b.appendChild(h('span',{text:'\uD83C\uDF1F golden day'}));
- var card=h('div',{class:'card'},[h('h1',{text:EM[a]+' '+a+' points'}),h('div',{class:'score'+(window._ls&&window._ls[a]!==undefined&&window._ls[a]!==sc?' pop':''),text:String(sc)}),h('div',{class:'label',text:(sc>=50?'good ':'bad ')+a}),b]);var ctl=card;
+ var card=h('div',{class:'card'},[h('h1',{text:EM[a]+' '+a+' points'}),h('div',{class:'score'+(window._ls&&window._ls[a]!==undefined&&window._ls[a]!==sc?' spop':''),text:String(sc)}),h('div',{class:'label',text:(sc>=50?'good ':'bad ')+a}),b]);var ctl=card;
  (function(){var tg=goalOf(a);if(tg){var pc=Math.max(0,Math.min(100,Math.round(sc/tg*100)));ctl.appendChild(h('div',{class:'goal'},[h('div',{class:'gt',text:'\uD83C\uDFAF Today\'s goal: '+sc+' / '+tg+(sc>=tg?' \uD83C\uDF89':'')}),h('div',{class:'meter'},[h('div',{class:'mf',style:'width:'+pc+'%'})])]));
    if(sc>=tg){var gk='bp_goal_'+st.lid+'_'+a+'_'+tdy(st.settings.tz);try{if(!localStorage.getItem(gk)){localStorage.setItem(gk,'1');setTimeout(function(){goalCel(a,tg)},300)}}catch(e){}}}
   else if(!giver())ctl.appendChild(h('div',{class:'sm',text:'No goal set for today.'}));
