@@ -129,6 +129,8 @@ body.dark .bdn{border-top-color:#ffffff33}
 
 /* hello */
 .hello{display:flex;align-items:center;gap:12px;margin:2px 4px 14px}.hello .hs{font-size:13px;opacity:.7;line-height:1.1}.hello .hn{font-size:24px;font-weight:800;color:var(--d);line-height:1.15;word-break:break-word}.hello .av{box-shadow:0 4px 12px #0002;border:3px solid #fff}
+#bp_toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d4e6b;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90%;text-align:center}
+.msg{border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-top:8px;text-align:left}.msg .mh{font-size:12px;opacity:.75}.msg .mt{margin-top:6px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 </style></head><body><div id="app"></div>
 <script>
 var B='https://rngxbgkmblffnhqbjper.supabase.co',K='sb_publishable_MU7oCVTgvfStfDm_xkVy9w_kvgaYkyo';
@@ -167,9 +169,16 @@ function shown(){var l=(pref.shown||['bunny']).filter(function(a){return ANI.ind
 regCustom(JSON.parse(ls('bp_custom')||'[]'));
 function savePref(){ls('bp_pref',JSON.stringify(pref))}
 function setSess(s){sess=s;ls('bp_sess',s?JSON.stringify(s):'');if(window.Native&&Native.saveSession)try{Native.saveSession(s?JSON.stringify(s):'')}catch(e){}}
-function api(m,p,body,auth){var h={apikey:K,'Content-Type':'application/json','x-client-info':'bunnypts/'+APP_V};if(auth!==false&&sess)h.Authorization='Bearer '+sess.access_token;
- var c=new AbortController();var t=setTimeout(function(){c.abort()},/\/functions\//.test(p)?30000:10000);
- return fetch(B+p,{method:m,headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal}).then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok){var e=new Error((j&&(j.message||j.msg||j.error_description))||('http '+r.status));e.status=r.status;throw e}return j})})}
+function friendlyErr(e){if(e&&(e.name==='AbortError'||/aborted/i.test(String(e.message))))return new Error('Slow connection: no answer after 25 seconds. Please try again. If you were removing or changing something, reopen the app to check whether it went through.');if(e&&(e instanceof TypeError||/failed to fetch|network|load failed/i.test(String(e.message))))return new Error('No internet connection. Please try again.');return e}
+var _inf=0,_tt1=0,_tt2=0;
+function toastEl(){var t=document.getElementById('bp_toast');if(!t){t=document.createElement('div');t.id='bp_toast';t.style.display='none';document.body.appendChild(t)}return t}
+function tBegin(){_inf++;if(_inf===1){clearTimeout(_tt1);clearTimeout(_tt2);_tt1=setTimeout(function(){var t=toastEl();t.textContent='Working\u2026';t.style.display='block'},400);_tt2=setTimeout(function(){var t=toastEl();t.textContent='Still working, slow connection\u2026 please wait';t.style.display='block'},5000)}return 1}
+function tEnd(k){if(!k)return;_inf=Math.max(0,_inf-1);if(_inf===0){clearTimeout(_tt1);clearTimeout(_tt2);var t=document.getElementById('bp_toast');if(t)t.style.display='none'}}
+document.addEventListener('click',function(){window._act=Date.now()},true);
+function api(m,p,body,auth){var ui=(Date.now()-(window._act||0))<2500;var tk=ui?tBegin():0;return api0(m,p,body,auth).then(function(r){tEnd(tk);return r},function(e){tEnd(tk);throw e})}
+function api0(m,p,body,auth){var h={apikey:K,'Content-Type':'application/json','x-client-info':'bunnypts/'+APP_V};if(auth!==false&&sess)h.Authorization='Bearer '+sess.access_token;
+ var c=new AbortController();var t=setTimeout(function(){c.abort()},25000);
+ return fetch(B+p,{method:m,headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal}).then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok){var e=new Error((j&&(j.message||j.msg||j.error_description))||('http '+r.status));e.status=r.status;throw e}return j})}).catch(function(e){clearTimeout(t);throw friendlyErr(e)})}
 function refreshTok(){if(!sess||!sess.refresh_token)return Promise.reject(new Error('no session'));return api('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:sess.refresh_token},false).then(function(j){setSess(j);return j})}
 function call(m,p,body){return api(m,p,body).catch(function(e){if(e.status===401||/JWT/i.test(e.message)){return refreshTok().then(function(){return api(m,p,body)})}throw e})}
 function toSess(j){if(j&&j.access_token){setSess({access_token:j.access_token,refresh_token:j.refresh_token,email:(j.user&&j.user.email)||'',expires_at:j.expires_at});return true}return false}
@@ -216,7 +225,7 @@ function notify(m){if(window.Native&&Native.notify)try{Native.notify('Bunny Poin
 function celebrate(a){var p=h('div',{class:'pop',on:{click:function(){p.remove()}}},[h('div',{},[h('div',{class:'big',text:'\uD83C\uDF89'+EM[a]+'\u2728'}),h('div',{text:'100 points! Great job '+a+'!'}),h('div',{class:'sm',text:'tap to close'})])]);document.body.appendChild(p)}
 var pollMs=20000,quiet=0,lastSig='',pollT=null;
 function sig(){try{return JSON.stringify([st.counters,st.changes&&st.changes[0],st.events,st.links,st.profile&&[st.profile.role,st.profile.nick]])}catch(e){return String(Math.random())}}
-function poll(){clearTimeout(pollT);function next(){pollT=setTimeout(poll,pollMs)}if(!sess||document.hidden){next();return}var ae=document.activeElement&&document.activeElement.tagName;load().then(function(){var sg=sig();if(sg!==lastSig){lastSig=sg;quiet=0;pollMs=20000}else{quiet++;if(quiet>=3)pollMs=60000}st.err='';if(!(ae==='INPUT'||ae==='SELECT'))draw();next()}).catch(function(e){if(e.status===400||/refresh|session|no session/i.test(e.message)){setSess(null)}st.err='offline: '+e.message;draw();next()})}
+function poll(){clearTimeout(pollT);function next(){pollT=setTimeout(poll,pollMs)}if(!sess||document.hidden){next();return}var ae=document.activeElement&&document.activeElement.tagName;load().then(function(){var sg=sig();if(sg!==lastSig){lastSig=sg;quiet=0;pollMs=20000}else{quiet++;if(quiet>=3)pollMs=60000}st.err='';if(!(ae==='INPUT'||ae==='SELECT'))draw();next()}).catch(function(e){if(e.status===400||/refresh|session|no session/i.test(e.message)){setSess(null)}st.err=e.message;draw();next()})}
 function isFree(){return !!(st.settings.free_day&&st.settings.free_day===st.settings.last_day)}
 function change(d){if(!giver()||st.busy||isFree())return;var r=($('reason')||{}).value||'';st.busy=true;var a=st.cur;
  call('POST','/rest/v1/rpc/change_points',{a:a,d:d,r:r,l:st.lid}).then(function(){beep(a);if($('reason'))$('reason').value='';var o=st.counters;return load().then(function(){})}).then(function(){var nb=score(a);if(nb>=100&&nb-d<100)celebrate(a)}).catch(function(e){st.err=e.message}).then(function(){st.busy=false;draw()})}
@@ -237,12 +246,13 @@ function draw(){var app=$('app');app.innerHTML='';if(gated()){applyTheme();retur
  var has=!!curLink();if(!has&&(st.view==='main'||st.view==='stats'||st.view==='rewards'))st.view='links';
  if(has){var strip=h('div',{class:'chips'});accepted().forEach(function(k){var nm=other(k),short=nm,dir=twoWay()?(k.giver_id===me()?'You rate \u02C6> \u2083 <\u02C6':'Rates you \u0AEE\uA4B0\u0F80\u0F72\u2229\u00B4 \u1D55 `\u2229\uA4B1\u0F80\u0F72\u10D0'):(giver()?'\uD83D\uDC3E Pet':'\uD83E\uDDD1 Owner');var c=h('button',{class:'chip'+(k.id===st.lid?' on':''),title:nm,on:{click:function(){if(k.id===st.lid)return;pref.lid=k.id;savePref();st.lid=k.id;call('POST','/rest/v1/rpc/set_active_link',{l:st.lid}).catch(function(){}).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}}},[h('span',{style:'display:flex;align-items:center;gap:8px'},[avOf(k.giver_id===me()?k.viewer_id:k.giver_id,30),h('span',{style:'min-width:0;display:block'},[h('span',{class:'cd',text:dir}),h('span',{class:'cn',text:short})])])]);strip.appendChild(c)});app.appendChild(strip);setTimeout(function(){var o=strip.querySelector('.on');if(o)strip.scrollLeft=o.offsetLeft-12},0);
   var tabs=h('div',{class:'tabs'});shown().forEach(function(a){tabs.appendChild(h('button',{class:'tab'+(a===st.cur&&st.view==='main'?' on':''),on:{click:function(){st.cur=a;st.view='main';draw()}},text:EM[a]+' '+a}))});tabs.appendChild(h('button',{class:'tab cz'+(st.view==='custom'?' on':''),on:{click:function(){st.view='custom';st.edit=false;draw()}},text:'\uD83C\uDFA8 Customize'}));app.appendChild(tabs)}
+ function isAdmin(){return !!(st.profile&&String(st.profile.email||'').toLowerCase()==='chuuyahh222@gmail.com')}
  var nav=h('div',{class:'row'});var items=has?[['main','Points'],['stats','Stats'],['rewards','Rewards'+(pendReq()?' ('+pendReq()+')':'')],['links','Links'+(incoming().length?' ('+incoming().length+')':'')],['set','Settings']]:[['links','Links'+(incoming().length?' ('+incoming().length+')':'')],['set','Settings']];
- items.forEach(function(v){nav.appendChild(h('button',{class:'btn'+(st.view===v[0]?'':' ghost'),style:'flex:1;padding:8px 2px;font-size:12px',on:{click:function(){st.view=v[0];draw()}},text:v[1]}))});app.appendChild(nav);
- if(st.view==='main')drawMain(app);else if(st.view==='stats')drawStats(app);else if(st.view==='rewards')drawRewards(app);else if(st.view==='links')drawLinks(app);else if(st.view==='custom')drawCustom(app);else drawSet(app);
+ if(isAdmin())items=items.concat([['msgs','Messages']]);items.forEach(function(v){nav.appendChild(h('button',{class:'btn'+(st.view===v[0]?'':' ghost'),style:'flex:1;padding:8px 2px;font-size:12px',on:{click:function(){st.view=v[0];draw()}},text:v[1]}))});app.appendChild(nav);
+ if(st.view==='main')drawMain(app);else if(st.view==='stats')drawStats(app);else if(st.view==='rewards')drawRewards(app);else if(st.view==='links')drawLinks(app);else if(st.view==='custom')drawCustom(app);else if(st.view==='msgs'&&isAdmin())drawMsgs(app);else drawSet(app);
  if(st.err)app.appendChild(h('div',{class:'err',text:st.err}))}
 function drawLinks(app){if(pendInv()||st.joinPrev){drawJoin(app);drawInvite(app)}else{drawInvite(app);drawJoin(app)}
- function run(p,b){st.err='';call('POST','/rest/v1/rpc/'+p,b).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}
+ function run(p,b){st.err='';draw();call('POST','/rest/v1/rpc/'+p,b).then(load).then(draw).catch(function(e){st.err=e.message;draw();load().then(draw).catch(function(){})})}
  var s3=h('div',{class:'sec'},[h('h2',{text:'My links'})]);var ac=accepted();if(!ac.length)s3.appendChild(h('p',{class:'sm',text:'No links yet. Create an invite code, or enter the code you were given.'}));
  ac.forEach(function(k){s3.appendChild(h('div',{class:'row',style:'align-items:center'},[avOf(k.giver_id===me()?k.viewer_id:k.giver_id,30),h('div',{style:'flex:1;font-size:14px;margin-left:8px',text:lbl(k)+other(k)+(k.id===st.lid?' (open)':'')}),h('button',{class:'btn ghost',style:'padding:6px 10px;font-size:12px',text:'Remove',on:{click:function(){if(confirm('Remove '+other(k)+' from your links?\n\nThe link is deleted for both of you: all points, history, rewards and requests between you two are erased. Both accounts stay. This cannot be undone.'))run('remove_link',{l:k.id})}}})]));s3.appendChild(drawLinkSafety(k))});
  s3.appendChild(h('p',{class:'sm',text:'Each link has its own points for every animal, history, streaks and rewards.'}));app.appendChild(s3);drawBlocked(app)}
@@ -357,7 +367,7 @@ function makeAnimal(name,regen,ui){name=String(name||'').toLowerCase().replace(/
   pref.erased=erased().filter(function(x){return x!==n});var l=shown().slice();if(l.indexOf(n)<0)l.push(n);l.sort(function(x,y){return ANI.indexOf(x)-ANI.indexOf(y)});pref.shown=l;savePref();st.cur=n;st.view=has_link()?'main':'custom';draw();if(!has_link())done('Added '+n+'. Link with someone to use it.')}).catch(function(e){done(e&&e.message?e.message:'Something went wrong. Try again.')})}
 function has_link(){return !!curLink()}
 function evCards(app){
- function run(p,b){st.err='';call('POST','/rest/v1/rpc/'+p,b).then(load).then(draw).catch(function(e){st.err=e.message;draw()})}
+ function run(p,b){st.err='';draw();call('POST','/rest/v1/rpc/'+p,b).then(load).then(draw).catch(function(e){st.err=e.message;draw();load().then(draw).catch(function(){})})}
  if(isFree())app.appendChild(h('div',{class:'sec center'},[h('h2',{text:'\uD83C\uDF1E Free day from ratings'}),h('div',{class:'sm',text:'No rating changes until midnight.'})]));
  var gv=giver(),who=curLink()?other(curLink()):'the other person';
  function lv(e){return (e.level>0?'+':'')+(e.level||'')}
@@ -465,7 +475,7 @@ function webPushCard(){if(window.Native||!pwaHost())return null;
    return Notification.requestPermission().then(function(p){if(p!=='granted')throw new Error('Notifications were not allowed');return sb||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VAPID)})}).then(function(sub){var j=sub.toJSON();return call('POST','/rest/v1/rpc/register_web_push',{e:j.endpoint,p:j.keys.p256dh,a:j.keys.auth})}).then(function(){on=true})
   }).catch(function(e){msg.textContent='Could not change notifications: '+e.message}).then(function(){busy=false;var t=msg.textContent;show();if(/Could not/.test(t))msg.textContent=t})});
  return sec}
-bootHash();draw();(window._hp||Promise.resolve()).then(function(){if(sess)load().then(function(){draw()}).catch(function(e){if(e.status===401||e.status===400){refreshTok().then(load).then(draw).catch(function(){setSess(null);draw()})}else{st.err='offline: '+e.message;draw()}});});
+bootHash();draw();(window._hp||Promise.resolve()).then(function(){if(sess)load().then(function(){draw()}).catch(function(e){if(e.status===401||e.status===400){refreshTok().then(load).then(draw).catch(function(){setSess(null);draw()})}else{st.err=e.message;draw()}});});
 pollT=setTimeout(poll,pollMs);document.addEventListener('visibilitychange',function(){if(!document.hidden){quiet=0;pollMs=20000;clearTimeout(pollT);pollT=setTimeout(poll,1500)}});document.addEventListener('click',function(){quiet=0;pollMs=20000},true);
 
 
@@ -574,7 +584,7 @@ function drawLinkSafety(k){var o=k.giver_id===me()?k.viewer_id:k.giver_id;return
 var INTRO=[['Welcome \uD83D\uDC30\uD83D\uDC36\uD83D\uDC31','The Owner gives or takes points for the Pet. Both means you rate each other. Every link has its own points, history and rewards.'],['Link with someone','Open the Links tab. Make an invite code or QR for a person, or type the code you were given.'],['Rewards','When points reach a level, a reward is chosen. A Pet can ask for a reward and the Owner approves it.'],['You are in control','Linked people see your nickname and picture. You can remove or block anyone, set reminders, and save a backup in Settings.']];
 function showIntro(force){if(!force&&ls('bp_intro'))return;if(document.getElementById('intro'))return;var i=0;var o=h('div',{class:'pop',id:'intro'});function show(){o.innerHTML='';var d=h('div',{},[h('b',{text:INTRO[i][0]}),h('br'),h('span',{style:'font-size:15px;display:block;margin:10px 0',text:INTRO[i][1]}),h('span',{class:'sm',style:'display:block;margin-bottom:10px',text:(i+1)+' / '+INTRO.length}),h('button',{class:'btn',text:i<INTRO.length-1?'Next':'Got it',on:{click:function(){if(i<INTRO.length-1){i++;show()}else{ls('bp_intro','1');o.remove()}}}})]);if(i<INTRO.length-1)d.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px;display:block;width:100%',text:'Skip',on:{click:function(){ls('bp_intro','1');o.remove()}}}));o.appendChild(d)}show();document.body.appendChild(o)}
 
-var APP_V=36;
+var APP_V=37;
 function minV(){var m=parseInt(ls('bp_min')||'0',10);return isNaN(m)?0:m}
 function gated(){return minV()>APP_V}
 function cachedUpd(){try{return JSON.parse(ls('bp_updj')||'null')}catch(e){return null}}
@@ -598,6 +608,15 @@ function exportAll(){st.bkMsg='Preparing all your data...';draw();var ls2=(st.li
   if(file&&navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:'My Bunny Points data'}).catch(function(){});st.bkMsg='Choose where to save it.';draw();return}
   try{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bunny-points-my-data.json';document.body.appendChild(a);a.click();setTimeout(function(){document.body.removeChild(a)},500);st.bkMsg='Downloaded bunny-points-my-data.json.'}catch(e){st.bkText=txt;st.bkMsg='Select the text below and copy it.'}
   draw()}).catch(function(e){st.bkMsg=e.message;draw()})}
+function drawMsgs(app){var sec=h('div',{class:'sec'},[h('h2',{text:'\uD83D\uDCE9 Messages'}),h('p',{class:'sm',text:'Contact notes and reports from users. Only this account can open this screen (checked on the server too).'})]);
+ if(st.msgs===undefined&&!st.msgsLoading){st.msgsLoading=true;call('POST','/rest/v1/rpc/admin_messages',{}).then(function(r){st.msgs=r||[];st.msgsLoading=false;st.msgsErr='';draw()}).catch(function(e){st.msgs=null;st.msgsLoading=false;st.msgsErr=e.message;draw()})}
+ sec.appendChild(h('button',{class:'btn ghost',style:'margin-top:4px',text:'Refresh',on:{click:function(){st.msgs=undefined;draw()}}}));
+ if(st.msgsLoading)sec.appendChild(h('p',{class:'sm',text:'Loading\u2026'}));
+ if(st.msgsErr)sec.appendChild(h('div',{class:'err',text:st.msgsErr}));
+ if(st.msgs){sec.appendChild(h('p',{class:'sm',text:st.msgs.length+' message'+(st.msgs.length===1?'':'s')+' (newest first, up to 300)'}));
+  st.msgs.forEach(function(m){var d=m.at;try{d=new Date(m.at).toLocaleString()}catch(e){}var who=(m.from_nick||'?')+(m.from_email?' <'+m.from_email+'>':'');var head=(m.kind==='contact'?'\u2709\uFE0F Note':'\uD83D\uDEA9 Report')+' \u00B7 '+d;var kids=[h('div',{class:'mh',text:head}),h('div',{class:'mh',text:'From: '+who})];if(m.kind==='report')kids.push(h('div',{class:'mh',text:'About: '+(m.about_nick||'?')+(m.about_email?' <'+m.about_email+'>':'')}));kids.push(h('div',{class:'mt',text:m.txt||''}));sec.appendChild(h('div',{class:'msg'},kids))});
+  if(!st.msgs.length)sec.appendChild(h('p',{class:'sm',text:'No messages yet.'}))}
+ app.appendChild(sec)}
 function drawContactSec(app){var sec=h('div',{class:'sec',style:'margin-top:12px'},[h('h2',{text:'Contact the app owner'}),h('p',{class:'sm',text:'Ask a question, report a problem, or ask for your data or for it to be deleted. Please do not write passwords here.'})]);
  var ta=h('textarea',{class:'csvt',maxlength:'1000',placeholder:'your message (up to 1000 characters)'}),m=h('p',{class:'sm',text:''});sec.appendChild(ta);
  sec.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px',text:'Send',on:{click:function(){m.style.color='';if(ta.value.trim().length<3){m.textContent='Write a message first.';return}call('POST','/rest/v1/rpc/contact_owner',{m:ta.value.trim()}).then(function(){ta.value='';m.style.color='#2e8b57';m.textContent='Sent. The app owner can see it, but replies are not built in: add how to reach you if you want an answer.'}).catch(function(e){m.textContent=e.message})}}}));sec.appendChild(m);app.appendChild(sec)}
