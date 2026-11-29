@@ -167,7 +167,7 @@ function shown(){var l=(pref.shown||['bunny']).filter(function(a){return ANI.ind
 regCustom(JSON.parse(ls('bp_custom')||'[]'));
 function savePref(){ls('bp_pref',JSON.stringify(pref))}
 function setSess(s){sess=s;ls('bp_sess',s?JSON.stringify(s):'');if(window.Native&&Native.saveSession)try{Native.saveSession(s?JSON.stringify(s):'')}catch(e){}}
-function api(m,p,body,auth){var h={apikey:K,'Content-Type':'application/json'};if(auth!==false&&sess)h.Authorization='Bearer '+sess.access_token;
+function api(m,p,body,auth){var h={apikey:K,'Content-Type':'application/json','x-client-info':'bunnypts/'+APP_V};if(auth!==false&&sess)h.Authorization='Bearer '+sess.access_token;
  var c=new AbortController();var t=setTimeout(function(){c.abort()},/\/functions\//.test(p)?30000:10000);
  return fetch(B+p,{method:m,headers:h,body:body?JSON.stringify(body):undefined,signal:c.signal}).then(function(r){clearTimeout(t);return r.text().then(function(x){var j=null;try{j=x?JSON.parse(x):null}catch(e){}if(!r.ok){var e=new Error((j&&(j.message||j.msg||j.error_description))||('http '+r.status));e.status=r.status;throw e}return j})})}
 function refreshTok(){if(!sess||!sess.refresh_token)return Promise.reject(new Error('no session'));return api('POST','/auth/v1/token?grant_type=refresh_token',{refresh_token:sess.refresh_token},false).then(function(j){setSess(j);return j})}
@@ -574,7 +574,7 @@ function drawLinkSafety(k){var o=k.giver_id===me()?k.viewer_id:k.giver_id;return
 var INTRO=[['Welcome \uD83D\uDC30\uD83D\uDC36\uD83D\uDC31','The Owner gives or takes points for the Pet. Both means you rate each other. Every link has its own points, history and rewards.'],['Link with someone','Open the Links tab. Make an invite code or QR for a person, or type the code you were given.'],['Rewards','When points reach a level, a reward is chosen. A Pet can ask for a reward and the Owner approves it.'],['You are in control','Linked people see your nickname and picture. You can remove or block anyone, set reminders, and save a backup in Settings.']];
 function showIntro(force){if(!force&&ls('bp_intro'))return;if(document.getElementById('intro'))return;var i=0;var o=h('div',{class:'pop',id:'intro'});function show(){o.innerHTML='';var d=h('div',{},[h('b',{text:INTRO[i][0]}),h('br'),h('span',{style:'font-size:15px;display:block;margin:10px 0',text:INTRO[i][1]}),h('span',{class:'sm',style:'display:block;margin-bottom:10px',text:(i+1)+' / '+INTRO.length}),h('button',{class:'btn',text:i<INTRO.length-1?'Next':'Got it',on:{click:function(){if(i<INTRO.length-1){i++;show()}else{ls('bp_intro','1');o.remove()}}}})]);if(i<INTRO.length-1)d.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px;display:block;width:100%',text:'Skip',on:{click:function(){ls('bp_intro','1');o.remove()}}}));o.appendChild(d)}show();document.body.appendChild(o)}
 
-var APP_V=35;
+var APP_V=36;
 function minV(){var m=parseInt(ls('bp_min')||'0',10);return isNaN(m)?0:m}
 function gated(){return minV()>APP_V}
 function cachedUpd(){try{return JSON.parse(ls('bp_updj')||'null')}catch(e){return null}}
