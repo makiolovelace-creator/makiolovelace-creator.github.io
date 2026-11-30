@@ -132,6 +132,36 @@ body.dark .bdn{border-top-color:#ffffff33}
 #bp_toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#1d4e6b;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:90%;text-align:center}
 .msg{border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:10px;margin-top:8px;text-align:left}.msg .mh{font-size:12px;opacity:.75}.msg .mt{margin-top:6px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
 #bp_dlg{position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(0,0,0,.45);z-index:100001;display:flex;align-items:center;justify-content:center;padding:20px}.bpd{background:#fff;color:#222;border-radius:16px;padding:18px;max-width:420px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.35)}.bpm{white-space:pre-wrap;line-height:1.45;font-size:15px}.bpt{width:100%;min-height:80px;margin-top:10px;border:1px solid #ccc;border-radius:10px;padding:8px;font-size:15px;font-family:inherit}.bpr{display:flex;gap:10px;justify-content:flex-end;margin-top:14px}
+.ddn{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;margin:0!important}
+.ddw{margin:0;--ddt:#fff;--dds:#0005}
+.ddw.lt{--ddt:var(--d);--dds:transparent}
+.ddh{display:flex;align-items:center;gap:10px;width:100%;min-height:58px;padding:10px 12px 10px 18px;border-radius:18px;border:0;background:linear-gradient(135deg,var(--a),color-mix(in srgb,var(--a) 82%,#000));color:var(--ddt);font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 12px color-mix(in srgb,var(--a) 40%,transparent);-webkit-tap-highlight-color:transparent;transition:transform .15s ease,box-shadow .2s ease,filter .15s ease}
+.ddh:active{transform:scale(.975);filter:brightness(.93)}
+.ddw.open .ddh{box-shadow:0 2px 6px color-mix(in srgb,var(--a) 35%,transparent)}
+.ddh .ddk{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.2;text-shadow:0 1px 2px var(--dds)}
+.ddh .ddt{flex:none;max-width:46%;font-size:13px;padding:5px 10px;border-radius:999px;background:#ffffff38;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ddw.lt .ddh .ddt{background:#00000014}
+body.dark .ddlist{background:color-mix(in srgb,var(--bg) 82%,#fff);box-shadow:inset 0 0 0 1px #ffffff2a}
+body.dark .ddi{color:#f1e9ee;border-bottom-color:#ffffff1a}
+body.dark .ddi:active{background:#ffffff1f}
+body.dark .ddi.sel{background:color-mix(in srgb,var(--a) 38%,var(--bg));color:#fff}
+body.dark .ddi.sel::after{color:#fff}
+.ddh .ddc{flex:none;width:34px;height:34px;border-radius:50%;background:#ffffff30;display:flex;align-items:center;justify-content:center}
+.ddw.lt .ddh .ddc{background:#00000012}
+.ddh svg{width:22px;height:22px;transition:transform .35s cubic-bezier(.2,.8,.2,1);stroke:var(--ddt);fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.ddw.open .ddh svg{transform:rotate(180deg)}
+.ddw.dis .ddh{opacity:.55;cursor:default}
+.ddbox{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),opacity .25s ease,margin-top .32s ease;margin-top:0}
+.ddw.open .ddbox{grid-template-rows:1fr;opacity:1;margin-top:8px}
+.ddlist{min-height:0;overflow:hidden;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--a) 30%,transparent)}
+.ddw.open .ddlist{overflow-y:auto;max-height:260px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.ddi{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f1eaee;color:#444;cursor:pointer;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.ddi:active{background:color-mix(in srgb,var(--a) 14%,#fff)}
+.ddi:last-child{border-bottom:0}
+.ddi.sel{font-weight:700;background:color-mix(in srgb,var(--a) 20%,#fff);color:var(--d)}
+.ddi.sel::after{content:'\2713';font-weight:800;color:var(--a);margin-left:10px}
+body.dark .ddlist{background:#ffffff14;border-color:#ffffff33;color:#f1e9ee}
+body.dark .ddi{color:#f1e9ee;border-bottom-color:#ffffff1f}body.dark .ddi.sel{background:#ffffff1f;color:#fff}
 </style></head><body><div id="app"></div>
 <script>
 var B='https://rngxbgkmblffnhqbjper.supabase.co',K='sb_publishable_MU7oCVTgvfStfDm_xkVy9w_kvgaYkyo';
@@ -595,7 +625,7 @@ function drawLinkSafety(k){var o=k.giver_id===me()?k.viewer_id:k.giver_id;return
 var INTRO=[['Welcome \uD83D\uDC30\uD83D\uDC36\uD83D\uDC31','The Caregiver gives or takes points for the Pet. Both means you rate each other. Every link has its own points, history and rewards.'],['Link with someone','Open the Links tab. Make an invite code or QR for a person, or type the code you were given.'],['Rewards','When points reach a level, a reward is chosen. A Pet can ask for a reward and the Caregiver approves it.'],['You are in control','Linked people see your nickname and picture. You can remove or block anyone, set reminders, and save a backup in Settings.']];
 function showIntro(force){if(!force&&ls('bp_intro'))return;if(document.getElementById('intro'))return;var i=0;var o=h('div',{class:'pop',id:'intro'});function show(){o.innerHTML='';var d=h('div',{},[h('b',{text:INTRO[i][0]}),h('br'),h('span',{style:'font-size:15px;display:block;margin:10px 0',text:INTRO[i][1]}),h('span',{class:'sm',style:'display:block;margin-bottom:10px',text:(i+1)+' / '+INTRO.length}),h('button',{class:'btn',text:i<INTRO.length-1?'Next':'Got it',on:{click:function(){if(i<INTRO.length-1){i++;show()}else{ls('bp_intro','1');o.remove()}}}})]);if(i<INTRO.length-1)d.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px;display:block;width:100%',text:'Skip',on:{click:function(){ls('bp_intro','1');o.remove()}}}));o.appendChild(d)}show();document.body.appendChild(o)}
 
-var APP_V=39;
+var APP_V=40;
 function minV(){var m=parseInt(ls('bp_min')||'0',10);return isNaN(m)?0:m}
 function gated(){return minV()>APP_V}
 function cachedUpd(){try{return JSON.parse(ls('bp_updj')||'null')}catch(e){return null}}
@@ -631,4 +661,30 @@ function drawMsgs(app){var sec=h('div',{class:'sec'},[h('h2',{text:'\uD83D\uDCE9
 function drawContactSec(app){var sec=h('div',{class:'sec',style:'margin-top:12px'},[h('h2',{text:'Contact the app owner'}),h('p',{class:'sm',text:'Ask a question, report a problem, or ask for your data or for it to be deleted. Please do not write passwords here.'})]);
  var ta=h('textarea',{class:'csvt',maxlength:'1000',placeholder:'your message (up to 1000 characters)'}),m=h('p',{class:'sm',text:''});sec.appendChild(ta);
  sec.appendChild(h('button',{class:'btn ghost',style:'margin-top:8px',text:'Send',on:{click:function(){m.style.color='';if(ta.value.trim().length<3){m.textContent='Write a message first.';return}call('POST','/rest/v1/rpc/contact_owner',{m:ta.value.trim()}).then(function(){ta.value='';m.style.color='#2e8b57';m.textContent='Sent. The app owner can see it, but replies are not built in: add how to reach you if you want an answer.'}).catch(function(e){m.textContent=e.message})}}}));sec.appendChild(m);app.appendChild(sec)}
+
+(function(){
+var NS='http://www.w3.org/2000/svg';
+function lbl(sel){var o=sel.options[sel.selectedIndex];return o?o.textContent:''}
+function enh(sel){
+ if(sel._dd)return;sel._dd=1;
+ var w=document.createElement('div');w.className='ddw';
+ var hd=document.createElement('button');hd.type='button';hd.className='ddh';hd.setAttribute('aria-expanded','false');
+ var t=document.createElement('span');t.className='ddt';var kk=document.createElement('span');kk.className='ddk';var pv=sel.previousElementSibling,ttl='';if(pv&&pv.tagName==='H2'){ttl=pv.textContent;pv.style.display='none'}if(!ttl){var os=[].map.call(sel.options,function(o){return o.value}).join(',');ttl=sel.getAttribute('aria-label')||(/viewer|giver/.test(os)?'My role':os.indexOf('any')===0?'Reward for':'Choose')}kk.textContent=ttl;
+ var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 24 24');var pa=document.createElementNS(NS,'path');pa.setAttribute('d','M6 9l6 6 6-6');sv.appendChild(pa);
+ var cc=document.createElement('span');cc.className='ddc';cc.appendChild(sv);hd.appendChild(kk);hd.appendChild(t);hd.appendChild(cc);
+ var bx=document.createElement('div');bx.className='ddbox';var ls=document.createElement('div');ls.className='ddlist';bx.appendChild(ls);
+ w.appendChild(hd);w.appendChild(bx);
+ sel.parentNode.insertBefore(w,sel);sel.classList.add('ddn');sel.tabIndex=-1;
+ function lum(){var e=document.createElement('i');e.style.cssText='position:absolute;width:0;height:0;background:var(--a)';w.appendChild(e);var c=getComputedStyle(e).backgroundColor.match(/[\d.]+/g)||[0,0,0];w.removeChild(e);var q=[c[0],c[1],c[2]].map(function(v){v=v*0.91/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});var L=0.2126*q[0]+0.7152*q[1]+0.0722*q[2];w.classList.toggle('lt',1.05/(L+0.05)<3.4)}
+ w._lum=lum;function sync(){lum();t.textContent=lbl(sel);w.classList.toggle('dis',!!sel.disabled);w.style.display=(sel.style.display==='none')?'none':'';w.style.marginTop=sel.style.marginTop||''}
+ function build(){ls.textContent='';for(var i=0;i<sel.options.length;i++){(function(i){var o=sel.options[i];var d=document.createElement('div');d.className='ddi'+(i===sel.selectedIndex?' sel':'');d.textContent=o.textContent;d.addEventListener('click',function(){if(sel.disabled)return;sel.selectedIndex=i;sel.dispatchEvent(new Event('change',{bubbles:true}));w.classList.remove('open');hd.setAttribute('aria-expanded','false');sync()});ls.appendChild(d)})(i)}}
+ hd.addEventListener('click',function(){if(sel.disabled)return;var op=!w.classList.contains('open');if(op){build()}w.classList.toggle('open',op);hd.setAttribute('aria-expanded',op?'true':'false');if(op){setTimeout(function(){var s=ls.querySelector('.sel');if(s)ls.scrollTo({top:Math.max(0,s.offsetTop-ls.clientHeight/2+s.offsetHeight/2),behavior:'smooth'})},180)}});
+ sel.addEventListener('change',sync);
+ new MutationObserver(sync).observe(sel,{attributes:true,attributeFilter:['style','disabled']});
+ sync();
+}
+new MutationObserver(function(){document.querySelectorAll('.ddw').forEach(function(w){if(w._lum)w._lum()})}).observe(document.body,{attributes:true,attributeFilter:['style']});
+function scan(){var l=document.querySelectorAll('select');for(var i=0;i<l.length;i++)enh(l[i])}
+new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
+})();
 </script></body></html>
