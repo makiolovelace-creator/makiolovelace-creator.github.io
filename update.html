@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Bunny Points update</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5e8d9;font-family:system-ui,sans-serif;color:#5b3a1e}.c{background:#fffdfb;border-radius:24px;padding:28px 24px;max-width:360px;margin:20px;text-align:center;box-shadow:0 8px 24px #0002}h1{font-size:22px;margin:0 0 8px}p{line-height:1.45;margin:8px 0}a.b{display:block;margin-top:16px;padding:14px;border-radius:16px;background:#b98a62;color:#fff;font-weight:700;text-decoration:none}a.b[hidden]{display:none}.s{font-size:13px;opacity:.75}</style></head><body><div class="c"><h1>Bunny Points</h1><p id="m">Finding the latest version...</p><a class="b" id="d" href="#" hidden>Download the latest version</a><p class="s">Your account and info are still saved. News: @Gentle_Angel17 on Twitter.</p></div>
+<script>
+(function(){var m=document.getElementById('m'),d=document.getElementById('d');
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(v){
+ if(!v||!v.apk||!/^https:\/\/drive\.usercontent\.google\.com\//.test(v.apk))throw 0;
+ m.textContent='Latest version: v'+v.v+'. The download starts now. If it does not, tap the button.';d.href=v.apk;d.hidden=false;
+ setTimeout(function(){location.href=v.apk},800)
+}).catch(function(){m.textContent='Could not load the update link. Please try again in a minute, or check Twitter @Gentle_Angel17.'});
+})();
+</script></body></html>
