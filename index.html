@@ -574,13 +574,20 @@ function makeAnimal(name,regen,ui){name=String(name||'').toLowerCase().replace(/
  call('POST','/functions/v1/make-animal',{name:name,regen:!!regen}).then(function(r){var n=name;if(r&&r.animal){regCustom([r.animal]);n=r.animal.name;ls('bp_custom',JSON.stringify(CUSTOM));if(pref.theme)pref.theme[n]=0;if(pref.custom)delete pref.custom[n]}else if(r&&r.name)n=r.name;
   pref.erased=erased().filter(function(x){return x!==n});var l=shown().slice();if(l.indexOf(n)<0)l.push(n);l.sort(function(x,y){return ANI.indexOf(x)-ANI.indexOf(y)});pref.shown=l;savePref();st.cur=n;st.view=has_link()?'main':'custom';draw();if(!has_link())done('Added '+n+'. Link with someone to use it.')}).catch(function(e){done(e&&e.message?e.message:'Something went wrong. Try again.')})}
 function has_link(){return !!curLink()}
+function evHid(){try{return JSON.parse(localStorage.getItem('bp_evx')||'[]')}catch(e){return[]}}
+function evHide(id){try{var l=evHid();if(l.indexOf(id)<0)l.push(id);localStorage.setItem('bp_evx',JSON.stringify(l.slice(-300)))}catch(e){}}
+function swipeDismiss(box,fn){box.style.touchAction='pan-y';var x0=0,y0=0,dx=0,on=false,lock=0;
+ box.addEventListener('touchstart',function(e){var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='BUTTON'){on=false;return}var p=e.touches[0];x0=p.clientX;y0=p.clientY;dx=0;on=true;lock=0;box.style.transition='none'},{passive:true});
+ box.addEventListener('touchmove',function(e){if(!on)return;var p=e.touches[0];var mx=p.clientX-x0,my=p.clientY-y0;if(!lock){if(Math.abs(mx)>10||Math.abs(my)>10)lock=(Math.abs(mx)>Math.abs(my)*1.4&&mx>0)?1:2;else return}if(lock!==1)return;dx=Math.max(0,mx);box.style.transform='translateX('+dx+'px)';box.style.opacity=String(Math.max(.25,1-dx/(box.offsetWidth||300)))},{passive:true});
+ box.addEventListener('touchend',function(){if(!on)return;on=false;if(lock===1&&dx>Math.min(110,(box.offsetWidth||300)*.35)){box.style.transition='transform .22s ease,opacity .22s ease';box.style.transform='translateX(110%)';box.style.opacity='0';setTimeout(fn,230)}else{box.style.transition='transform .2s ease,opacity .2s ease';box.style.transform='';box.style.opacity=''}});
+ box.addEventListener('touchcancel',function(){on=false;box.style.transition='transform .2s ease';box.style.transform='';box.style.opacity=''})}
 function evCards(app){
  function run(p,b){st.err='';draw();call('POST','/rest/v1/rpc/'+p,b).then(load).then(draw).catch(function(e){st.err=e.message;draw();load().then(draw).catch(function(){})})}
  if(isFree())app.appendChild(h('div',{class:'sec center'},[h('h2',{text:'\uD83C\uDF1E Free day from ratings'}),h('div',{class:'sm',text:'No rating changes until midnight.'})]));
  var gv=giver(),who=curLink()?other(curLink()):'the other person';
  function lv(e){return (e.level>0?'+':'')+(e.level||'')}
  function inputRow(box,ph,btn,fn,cls){var inp=h('input',{placeholder:ph,style:'margin-top:8px'});box.appendChild(inp);box.appendChild(h('button',{class:cls||'btn',style:'width:100%;margin-top:6px',text:btn,on:{click:function(){fn(inp.value)}}}))}
- st.events.filter(function(e){return e.animal===st.cur}).forEach(function(e){var a=e.animal,box=h('div',{class:'sec center'});
+ st.events.filter(function(e){return e.animal===st.cur&&!(e.kind==='small'&&e.choice!=='reward'&&e.choice!=='handback'&&!gv&&evHid().indexOf(e.id)>=0)}).forEach(function(e){var a=e.animal,box=h('div',{class:'sec center'});
   var ttl=e.kind==='high'?'\uD83D\uDE07 Angelic! ':'\uD83C\uDF81 ';
   if(e.choice==='reward'){box.appendChild(h('h2',{},[ttl+'Reward for ',fa(a,22),' '+a+' ('+lv(e)+')']));box.appendChild(h('div',{style:'font-size:18px;margin:8px 0',text:e.text}));box.appendChild(h('button',{class:'btn',text:'Done',on:{click:function(){run('finish_event',{eid:e.id})}}}));app.appendChild(box);return}
   if(e.choice==='handback'){box.appendChild(h('h2',{},[ttl,fa(a,22),' '+a+' reached '+lv(e)]));
@@ -595,7 +602,9 @@ function evCards(app){
    else box.appendChild(h('div',{class:'sm',text:'The Pet is choosing: a free day, or a reward.'}))}
   else{box.appendChild(h('h2',{},[ttl+'Small reward: ',fa(a,22),' '+a+' reached '+lv(e)]));
    if(gv){inputRow(box,'small reward you choose','Set the reward',function(v){run('resolve_event',{eid:e.id,ch:'reward',t:v})});box.appendChild(h('button',{class:'btn ghost',style:'width:100%;margin-top:6px',text:'Skip',on:{click:function(){run('finish_event',{eid:e.id})}}}))}
-   else box.appendChild(h('div',{class:'sm',text:'The Caregiver will choose a small reward.'}))}
+   else box.appendChild(h('div',{class:'sm',text:'The Caregiver will choose a small reward.'}));
+   box.appendChild(h('div',{class:'sm',style:'opacity:.55;margin-top:6px',text:'Swipe right to dismiss \u2192'}));
+   swipeDismiss(box,function(){if(gv)run('finish_event',{eid:e.id});else{evHide(e.id);draw()}})}
   app.appendChild(box)})}
 function ago(t){var s=Math.max(0,Math.round((Date.now()-new Date(t).getTime())/1000));if(s<45)return'just now';var m=Math.round(s/60);if(m<60)return m+'m ago';var hr=Math.round(m/60);return hr<24?hr+'h ago':Math.round(hr/24)+'d ago'}
 function drawStats(app){drawStats0(app);drawWeek(app);drawBadges(app)}
