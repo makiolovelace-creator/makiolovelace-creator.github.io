@@ -1,8 +1,8 @@
 {
- "v": 65,
+ "v": 66,
  "min": 62,
  "page_only": true,
  "apk": "https://drive.usercontent.google.com/download?id=1n8kcFQRfq-_tPAAD4vdyNzRX85JpmdGx&export=download&confirm=t",
  "apk_v": 60,
- "notes": "The Android app now has one window: More, then Get the Android app. It installs build v60, which keeps the app open instead of closing when the web view stops."
+ "notes": "Inside the Android app the page now shows one window: the newest Android build (v60), what changed, the download link, Download and Copy link. The web version is unchanged."
 }
