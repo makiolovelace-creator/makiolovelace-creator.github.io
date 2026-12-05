@@ -1,8 +1,8 @@
 {
- "v": 69,
+ "v": 70,
  "min": 62,
  "page_only": true,
- "apk": "https://drive.usercontent.google.com/download?id=1_q4BAw6bNComp2Fe1xPzytKY2AGmvfuU&export=download&confirm=t",
- "apk_v": 62,
- "notes": "The newest Android build (v62) carries the whole app inside it, so it opens offline too. The download lives in one place: More, then Get the Android app."
+ "apk": "https://drive.usercontent.google.com/download?id=1MuKBCFMA1A8bovKn6FcYPZxAHFuPOR1R&export=download&confirm=t",
+ "apk_v": 63,
+ "notes": "The widget is back in the newest Android build (v63): long-press the home screen, Widgets, Bunny Points. The download lives in one place: More, then Get the Android app."
 }
