@@ -1,7 +1,8 @@
 {
- "v": 62,
- "min": 62,
+ "v": 63,
+ "min": 63,
  "page_only": true,
  "apk": "https://drive.usercontent.google.com/download?id=1M3fNvUa_ji_JNpr7ujNCsCDe2vxBEspV&export=download&confirm=t",
- "notes": "New: the Tutorial has a Widget section on the Caregiver side. It shows how to put the widget on your home screen, the face and name, the 1 / 10 / 50 / 100 amount buttons, + and - to add or take that amount (the amount you pick is remembered), and the offline look. The list of sections is now three across."
+ "apk_v": 58,
+ "notes": "The Android download now has its own window: More, then Get the Android app, with the link, Download and Copy link. It is also in Settings, App updates, and in the update window when a new version is ready."
 }
