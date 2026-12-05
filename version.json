@@ -1,8 +1,8 @@
 {
- "v": 64,
+ "v": 65,
  "min": 62,
  "page_only": true,
- "apk": "https://drive.usercontent.google.com/download?id=1M3fNvUa_ji_JNpr7ujNCsCDe2vxBEspV&export=download&confirm=t",
- "apk_v": 58,
- "notes": "The Android download button has been removed."
+ "apk": "https://drive.usercontent.google.com/download?id=1n8kcFQRfq-_tPAAD4vdyNzRX85JpmdGx&export=download&confirm=t",
+ "apk_v": 60,
+ "notes": "The Android app now has one window: More, then Get the Android app. It installs build v60, which keeps the app open instead of closing when the web view stops."
 }
