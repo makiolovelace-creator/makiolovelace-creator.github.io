@@ -1,8 +1,8 @@
 {
- "v": 67,
+ "v": 68,
  "min": 62,
  "page_only": true,
  "apk": "https://drive.usercontent.google.com/download?id=1Tz-_yoH8Pqzhna0V-P4-P6yrsNr7K5QS&export=download&confirm=t",
  "apk_v": 61,
- "notes": "Inside the Android app the page shows one window: the newest Android build (v61), what changed, the download link, Download and Copy link. The web version is unchanged."
+ "notes": "The full app is back inside the Android app, the same screens as the web. The Android download lives in one place only: More, then Get the Android app, and it installs v61."
 }
