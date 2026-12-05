@@ -1,8 +1,8 @@
 {
- "v": 68,
+ "v": 69,
  "min": 62,
  "page_only": true,
- "apk": "https://drive.usercontent.google.com/download?id=1Tz-_yoH8Pqzhna0V-P4-P6yrsNr7K5QS&export=download&confirm=t",
- "apk_v": 61,
- "notes": "The full app is back inside the Android app, the same screens as the web. The Android download lives in one place only: More, then Get the Android app, and it installs v61."
+ "apk": "https://drive.usercontent.google.com/download?id=1_q4BAw6bNComp2Fe1xPzytKY2AGmvfuU&export=download&confirm=t",
+ "apk_v": 62,
+ "notes": "The newest Android build (v62) carries the whole app inside it, so it opens offline too. The download lives in one place: More, then Get the Android app."
 }
