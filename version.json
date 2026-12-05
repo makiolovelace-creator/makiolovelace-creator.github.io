@@ -1,8 +1,8 @@
 {
- "v": 70,
+ "v": 71,
  "min": 62,
- "page_only": true,
- "apk": "https://drive.usercontent.google.com/download?id=1MuKBCFMA1A8bovKn6FcYPZxAHFuPOR1R&export=download&confirm=t",
- "apk_v": 63,
- "notes": "The widget is back in the newest Android build (v63): long-press the home screen, Widgets, Bunny Points. The download lives in one place: More, then Get the Android app."
+ "page_only": false,
+ "apk": "https://drive.usercontent.google.com/download?id=1pyg1_dU1SDpMoq6IQrReVpqA5GCKg7DL&export=download&confirm=t",
+ "apk_v": 64,
+ "notes": "The home screen widget has a new look: pet face, points, streak, 1/10/50/100 and + / -, and a new small 2x1 size. Add it from More, then Get the Android app."
 }
