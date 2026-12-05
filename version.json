@@ -1,7 +1,7 @@
 {
-"v": 59,
-"min": 57,
-"page_only": true,
-"apk": "https://drive.usercontent.google.com/download?id=1RAtl-CtOuysr-nAm0FS0WKvjVcxSrTl-&export=download&confirm=t",
-"notes": "New: an Add a note button on the Points screen for both roles, which opens a window to write and send a note. The Tutorial (More, then Tutorial) now has a picture for each of its ten sections. The More menu now opens above the points card instead of behind it."
+ "v": 60,
+ "min": 58,
+ "page_only": false,
+ "apk": "https://drive.usercontent.google.com/download?id=1M3fNvUa_ji_JNpr7ujNCsCDe2vxBEspV&export=download&confirm=t",
+ "notes": "New: the home screen widget now looks like the app - your animal's face, its name and the points in the big bubble, with 1 / 10 / 50 / 100 amount buttons and + and - to add or take that amount. The widget refreshes by itself after the update; if it still looks like the old one, remove it from the home screen and add it again."
 }
