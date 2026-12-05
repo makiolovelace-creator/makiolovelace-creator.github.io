@@ -1,8 +1,8 @@
 {
- "v": 77,
+ "v": 78,
  "min": 62,
  "page_only": false,
  "apk": "https://drive.usercontent.google.com/download?id=1Ff45GVlosrrpAcy51vy2xIg_EAim3KOE&export=download&confirm=t",
  "apk_v": 67,
- "notes": "New: Achievements under your tasks (badges at 3, 7, 30 and 100), and tasks now tick, cross out and fade away."
+ "notes": "New: personal tasks now accept any name, Achievements under your tasks, and tasks tick and fade away."
 }
