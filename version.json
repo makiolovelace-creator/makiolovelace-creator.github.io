@@ -1,7 +1,7 @@
 {
- "v": 60,
- "min": 58,
- "page_only": false,
+ "v": 61,
+ "min": 61,
+ "page_only": true,
  "apk": "https://drive.usercontent.google.com/download?id=1M3fNvUa_ji_JNpr7ujNCsCDe2vxBEspV&export=download&confirm=t",
- "notes": "New: the home screen widget now looks like the app - your animal's face, its name and the points in the big bubble, with 1 / 10 / 50 / 100 amount buttons and + and - to add or take that amount. The widget refreshes by itself after the update; if it still looks like the old one, remove it from the home screen and add it again."
+ "notes": "New: the Tutorial is now split by role. It opens with two cards, Pet and Caregiver, starts on the role this phone is signed in as, and switches with one tap. Each side sees only its own pictures and lines, and every section has a picture of the screen it talks about. The widget update from v60 is unchanged."
 }
