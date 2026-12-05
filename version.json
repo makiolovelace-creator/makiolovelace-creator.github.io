@@ -1,7 +1,7 @@
 {
- "v": 61,
- "min": 61,
+ "v": 62,
+ "min": 62,
  "page_only": true,
  "apk": "https://drive.usercontent.google.com/download?id=1M3fNvUa_ji_JNpr7ujNCsCDe2vxBEspV&export=download&confirm=t",
- "notes": "New: the Tutorial is now split by role. It opens with two cards, Pet and Caregiver, starts on the role this phone is signed in as, and switches with one tap. Each side sees only its own pictures and lines, and every section has a picture of the screen it talks about. The widget update from v60 is unchanged."
+ "notes": "New: the Tutorial has a Widget section on the Caregiver side. It shows how to put the widget on your home screen, the face and name, the 1 / 10 / 50 / 100 amount buttons, + and - to add or take that amount (the amount you pick is remembered), and the offline look. The list of sections is now three across."
 }
