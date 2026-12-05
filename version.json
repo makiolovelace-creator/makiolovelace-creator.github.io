@@ -1,8 +1,8 @@
 {
- "v": 73,
+ "v": 74,
  "min": 62,
  "page_only": false,
- "apk": "https://drive.usercontent.google.com/download?id=1FTl6cXAN1ePX7OoCREpc_4RwG7Lbo_nf&export=download&confirm=t",
- "apk_v": 64,
- "notes": "The home screen widget has a new look: pet face, points, streak, 1/10/50/100 and + / -, and a new small 2x1 size. Add it from More, then Get the Android app."
+ "apk": "https://drive.usercontent.google.com/download?id=1Sy-oaLMpIqBDmf8xDSVH7E_NO5Okcoos&export=download&confirm=t",
+ "apk_v": 65,
+ "notes": "The home screen widget is fixed: it shows your pet again, the 1/10/50/100 and + / - buttons change points without opening the app, and the streak badge hides at 0."
 }
