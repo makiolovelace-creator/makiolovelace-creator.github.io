@@ -1,8 +1,8 @@
 {
- "v": 75,
+ "v": 76,
  "min": 62,
  "page_only": false,
- "apk": "https://drive.usercontent.google.com/download?id=1Sy-oaLMpIqBDmf8xDSVH7E_NO5Okcoos&export=download&confirm=t",
- "apk_v": 65,
- "notes": "The home screen widget is fixed: it shows your pet again, the 1/10/50/100 and + / - buttons change points without opening the app, and the streak badge hides at 0."
+ "apk": "https://drive.usercontent.google.com/download?id=1Ff45GVlosrrpAcy51vy2xIg_EAim3KOE&export=download&confirm=t",
+ "apk_v": 67,
+ "notes": "New Android build v67: notifications now show even while the app is open."
 }
