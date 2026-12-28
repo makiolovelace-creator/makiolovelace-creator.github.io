@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bunny's Plan ✿</title>
+<style>
+:root{
+ --blue:#cfeaff;--blue2:#eaf6ff;--pink:#f8d9e8;--pink2:#fff0f6;--ink:#40516a;
+ --muted:#8290a5;--purple:#dcd6ff;--yellow:#fff0bf;--mint:#d8f3e8;--white:#fffdfd;
+ --shadow:0 12px 35px rgba(107,137,177,.12);--line:#e9eef6;
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f4faff,#fff5f9 55%,#f8f6ff);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button,input,select{font:inherit} button{cursor:pointer;border:0}
+.app{max-width:1220px;margin:auto;padding:24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:13px}.logo{width:54px;height:54px;border-radius:19px;background:linear-gradient(135deg,var(--blue),var(--pink));display:grid;place-items:center;font-size:29px;box-shadow:var(--shadow)}
+h1{font-size:27px;margin:0;letter-spacing:-.8px} .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.pill{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:99px;font-size:12px;color:var(--muted)}
+.hero{background:linear-gradient(110deg,#dff1ff,#ffe8f2);border-radius:28px;padding:24px;display:grid;grid-template-columns:1.4fr .8fr;gap:20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"♡";position:absolute;font-size:160px;right:24px;top:-45px;color:#ffffff70;transform:rotate(15deg)}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800;color:#8196b1}
+.hero h2{font-size:29px;line-height:1.15;margin:9px 0}.hero p{max-width:590px;color:#687b95;font-size:14px;line-height:1.65;margin:0}
+.level-card{z-index:1;background:#ffffffb8;border:1px solid #ffffff;border-radius:22px;padding:17px;align-self:center}
+.leveltop{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800}.level{font-size:34px;font-weight:900;margin:7px 0 3px}.bar{height:10px;background:#e9edf5;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9bcfff,#f2aeca);border-radius:20px;transition:width .3s}
+.small{font-size:11px;color:var(--muted);margin-top:7px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:17px 0}
+.stat,.panel{background:var(--white);border:1px solid #edf0f6;border-radius:20px;padding:16px;box-shadow:var(--shadow)}
+.stat .num{font-size:23px;font-weight:900;margin:5px 0}.stat .label{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{padding:10px 16px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:700}
+.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:16px}
+.panel h3{margin:0 0 5px;font-size:17px}.hint{color:var(--muted);font-size:12px;line-height:1.5}
+.datebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0}
+.datebar button,.softbtn{background:var(--blue2);color:#5b7898;border-radius:12px;padding:9px 12px;font-weight:800}
+.datebar input{border:1px solid var(--line);border-radius:12px;padding:8px;color:var(--ink);background:white}
+.daytitle{font-size:21px;font-weight:900;margin:8px 0 2px}
+.task{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid #f0f2f7}
+.task:last-child{border-bottom:0}.task input{accent-color:#d99cba;width:18px;height:18px;margin-top:2px}
+.taskbody{flex:1}.taskname{font-weight:800;font-size:13px}.taskmeta{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45}
+.minutes{font-size:11px;font-weight:900;background:var(--pink2);color:#bd7d9d;padding:6px 8px;border-radius:10px;white-space:nowrap}
+.done .taskname{text-decoration:line-through;color:#9ca9b8}.done{opacity:.65}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chip{font-size:10px;font-weight:800;padding:6px 9px;border-radius:99px;background:var(--mint);color:#638c7b}
+.skill{padding:12px;border:1px solid var(--line);border-radius:15px;margin-top:10px;background:#fff}
+.skilltop{display:flex;justify-content:space-between;font-size:12px;font-weight:800;gap:8px}
+.skill .bar{height:7px;margin-top:9px}
+.skill small{font-size:10px;color:var(--muted)}
+.roadmap{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:13px}
+.year{border:1px solid var(--line);border-radius:17px;padding:13px;background:white;min-height:180px}
+.year:nth-child(odd){background:#f4faff}.year:nth-child(even){background:#fff6fa}
+.year b{font-size:19px}.year h4{font-size:12px;margin:8px 0}.year p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}
+.goalgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.goal{border-radius:16px;padding:13px;background:#f7faff;border:1px solid var(--line)}.goal:nth-child(3n+2){background:#fff6fa}.goal:nth-child(3n){background:#f8f6ff}
+.goal .emoji{font-size:20px}.goal b{display:block;font-size:12px;margin:6px 0 4px}.goal span{font-size:10px;color:var(--muted);line-height:1.4;display:block}
+.settings{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.settings label{font-size:11px;color:var(--muted)}.settings input{width:75px;border:1px solid var(--line);border-radius:10px;padding:8px;color:var(--ink)}
+.note{background:#fff8e5;border:1px solid #f7e8b6;padding:13px;border-radius:15px;font-size:11px;color:#8b7951;line-height:1.55;margin-top:12px}
+.footer{text-align:center;color:#a2adbd;font-size:11px;padding:25px}
+.hidden{display:none!important}
+
+.planner-item{border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:9px;background:#fff}.planner-item .actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.mini{padding:6px 9px;border-radius:9px;background:#f3f7ff;color:#647b9a;font-size:11px;font-weight:800}.danger{background:#fff0f3;color:#b87591}.field{width:100%;padding:9px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}.forecast{font-size:11px;color:#71849b;line-height:1.5;margin-top:7px}.annualbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.annualbox textarea{min-height:120px;resize:vertical}
+
+@media(max-width:850px){.hero{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.roadmap{grid-template-columns:repeat(2,1fr)}.goalgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.app{padding:14px}.hero h2{font-size:24px}.roadmap,.goalgrid{grid-template-columns:1fr 1fr}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">🐰</div><div><h1>Bunny's Plan <span style="color:#d99cba">✿</span></h1><div class="sub">your five-year character development game</div></div></div>
+ <div class="pill">✧ 2027 — 2031 · Main Quest</div>
+</header>
+<section class="hero">
+ <div><div class="eyebrow">welcome back, player one</div><h2>Small steps.<br>Big main-character energy.</h2>
+ <p>مش مطلوب تبقي نسخة مثالية من نفسك في يوم واحد. كل يوم بتكسبي XP، وكل مهارة بتتفتح بالتدريج. اختاري مهمة، ابدئي، واعملي save لتقدمك.</p></div>
+ <div class="level-card"><div class="leveltop"><span>🐇 YOUR CHARACTER</span><span id="rank">Newbie</span></div><div class="level" id="level">LV. 1</div><div class="bar"><span id="xpbar"></span></div><div class="small"><span id="xp">0</span> XP · <span id="nextxp">100</span> XP to next level</div></div>
+</section>
+<div class="stats">
+ <div class="stat"><div class="label">✧ TOTAL XP</div><div class="num" id="totalxp">0</div><div class="label">every completed quest counts</div></div>
+ <div class="stat"><div class="label">♡ QUESTS DONE</div><div class="num" id="completed">0</div><div class="label">across your five-year journey</div></div>
+ <div class="stat"><div class="label">☁ CURRENT STREAK</div><div class="num" id="streak">0 days</div><div class="label">keep showing up gently</div></div>
+ <div class="stat"><div class="label">✿ PLAN WINDOW</div><div class="num">5 years</div><div class="label">Jan 2027 — Dec 2031</div></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-tab="daily">Daily quests</button><button class="tab" data-tab="planner">My Planner ✦</button><button class="tab" data-tab="roadmap">5-year map</button><button class="tab" data-tab="skills">Skill tree</button><button class="tab" data-tab="content">Content Studio</button><button class="tab" data-tab="settings">Customize</button>
+</nav>
+<section id="planner" class="tabcontent hidden">
+ <div class="panel">
+  <div class="sectionhead"><div><h3>✦ Your editable life & learning planner</h3><div class="hint">ضيفي أهداف ومهارات ومشاريع ومهام. احذفي أو قسّمي أو أعيدي ترتيب أي حاجة. كل التعديلات محفوظة على جهازك.</div></div><span class="chip">Living plan</span></div>
+  <div class="stats" style="margin-bottom:8px">
+   <div class="stat"><div class="label">ACTIVE GOALS</div><div class="num" id="pGoalCount">0</div><div class="label">your chosen outcomes</div></div>
+   <div class="stat"><div class="label">PLANNED HOURS / WEEK</div><div class="num" id="pHours">0h</div><div class="label">peak week from your scheduled tasks</div></div>
+   <div class="stat"><div class="label">CUSTOM TASKS</div><div class="num" id="pTaskCount">0</div><div class="label">across the calendar</div></div>
+   <div class="stat"><div class="label">NEXT MILESTONE</div><div class="num" id="pNext">—</div><div class="label">nearest target date</div></div>
+  </div>
+  <div id="plannerAdvice" class="note"></div>
+ </div>
+ <div class="layout" style="margin-top:16px">
+  <div class="panel"><h3>🎯 Goals & outcomes</h3><div class="hint">اكتبي نتيجة واضحة تقدري تثبتيها، مش مجرد عنوان عام.</div>
+   <div class="settings"><label>Goal name<br><input id="goalName" placeholder="e.g. Become job-ready Full Stack" style="width:220px"></label><label>Target date<br><input id="goalDate" type="date" min="2027-01-01" max="2031-12-31"></label><label>Available hours / week<br><input id="goalWeekly" type="number" min="1" value="8"></label><label>Estimated total hours (optional)<br><input id="goalHours" type="number" min="0" value="0"></label><label>Priority<br><select id="goalPriority"><option>High</option><option>Medium</option><option>Low</option></select></label><button class="softbtn" id="addGoal">+ Add goal</button></div>
+   <div id="customGoals"></div>
+  </div>
+  <div class="panel"><h3>🧠 Skill → ability → projects</h3><div class="hint">كل مهارة تتحول لمخرجات عملية. عدّلي الساعات حسب مستواكي، والتقدير بيتحدث تلقائيًا.</div>
+   <div class="settings"><label>Skill<br><input id="skillName" placeholder="e.g. React" style="width:140px"></label><label>Hours to learn<br><input id="skillHours" type="number" min="1" value="60"></label><label>Hours / week<br><input id="skillWeekly" type="number" min="1" value="5"></label><label>Goal / area<br><input id="skillOutcome" placeholder="What will I build?" style="width:170px"></label><button class="softbtn" id="addSkill">+ Add skill</button></div>
+   <div id="customSkills"></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>🗓️ Add anything to your calendar</h3><div class="hint">مهام يومية، أسبوعية، دراسة، مشاريع، هوايات، رياضة، مراجعة — أي نوع. تقدري تقسمي المهمة لأجزاء وتوزعيها على تواريخ مختلفة.</div>
+  <div class="settings"><label>Task / session<br><input id="taskName" placeholder="e.g. Build React dashboard" style="width:200px"></label><label>Date<br><input id="taskDate" type="date" min="2027-01-01" max="2031-12-31"></label><label>Duration (min)<br><input id="taskMins" type="number" min="5" step="5" value="60"></label><label>Category<br><select id="taskKind"><option value="tech">Tech</option><option value="german">German</option><option value="language">Language</option><option value="fitness">Fitness</option><option value="creative">Creative</option><option value="culture">Culture</option><option value="life">Life skills</option><option value="project">Project</option><option value="other">Other</option></select></label><button class="softbtn" id="addTask">+ Add task</button></div>
+  <div id="customTaskList"></div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>🧭 Annual plan editor</h3><div class="hint">عدّلي وصف كل سنة بحرية. التعديل هنا مستقل عن الـRoadmap الافتراضي.</div><div id="annualEditor" class="goalgrid"></div><button class="softbtn" id="saveAnnual" style="margin-top:12px">Save annual plan</button></div>
+ <div class="panel" style="margin-top:16px"><h3>✨ Suggested projects & what you'll be able to do</h3><div class="hint">اقتراحات بداية قابلة للتخصيص حسب اسم المهارة. اعتبريها أمثلة لمخرجات تثبت قدرتك، مش ضمانًا لمستوى احترافي.</div><div id="projectSuggestions" class="goalgrid"></div></div>
+</section>
+<section id="daily" class="tabcontent">
+ <div class="layout">
+  <div class="panel">
+   <div class="sectionhead"><div><h3>Today's quest board</h3><div class="hint">A real date-by-date schedule, generated for all 1,826 days.</div></div><span class="chip" id="phasechip">YEAR 1</span></div>
+   <div class="datebar"><button id="prev">←</button><input type="date" id="date" min="2027-01-01" max="2031-12-31"><button id="next">→</button><button class="softbtn" id="today">Today</button></div>
+   <div class="daytitle" id="daytitle"></div><div class="hint" id="daydesc"></div>
+   <div id="tasks"></div>
+   <div class="settings"><span class="hint">Daily planned focus:</span><b id="dayhours">0h</b><span class="hint">· Tick quests as you finish them.</span></div>
+  </div>
+  <aside class="panel"><h3>Daily quest rules</h3><div class="hint">Your default rhythm. Rest is part of the plan, not a failure.</div>
+   <div class="skill"><div class="skilltop"><span>📚 Deep work</span><span>Focus blocks</span></div><small>Use 50/10 or 25/5 sessions. Put your phone away.</small></div>
+   <div class="skill"><div class="skilltop"><span>🇩🇪 German</span><span>Every day</span></div><small>Input + active recall + speaking/writing. Measure all four skills.</small></div>
+   <div class="skill"><div class="skilltop"><span>🏋️ Body & health</span><span>3× weekly</span></div><small>Strength training, walking, mobility, sleep and balanced meals.</small></div>
+   <div class="skill"><div class="skilltop"><span>🎨 Joy quests</span><span>Small doses</span></div><small>Rotate hobbies instead of trying to master everything at once.</small></div>
+   <div class="note"><b>Important:</b> ساعات الجدول افتراضية وقابلة للتعديل. لو عندك جامعة أو امتحانات أو ظروف، قللي المهام بدل ما تقللي النوم. الخطة مش عقوبة.</div>
+  </aside>
+ </div>
+</section>
+<section id="roadmap" class="tabcontent hidden">
+ <div class="panel"><h3>Your five-year campaign</h3><div class="hint">كل سنة لها Main Quest، ومعاها أهداف جانبية صغيرة. التقدم المهني بيتقاس بمشاريع وخبرة حقيقية، مش بعدد الكورسات.</div>
+ <div class="roadmap">
+  <div class="year"><b>2027</b><h4>🌱 Build the base</h4><p id="roadmap2027">Programming foundations, C++ problem solving, Python, Git, Linux, SQL. Start Full Stack. German A1→A2 (حسب مستواكي). Gym routine, healthy habits, reading, and begin visual arts as a hobby: photography, graphic design and digital art.</p></div>
+  <div class="year"><b>2028</b><h4>🧩 Become a builder</h4><p id="roadmap2028">Full Stack projects, testing, APIs, databases, Docker, CI/CD. ML foundations + first AI app. German B1→B2 target. Portfolio, teamwork, writing your book; build photography, video-editing and design fundamentals through small personal projects.</p></div>
+  <div class="year"><b>2029</b><h4>⚙️ Go deeper</h4><p id="roadmap2029">AI Engineering, PyTorch, Transformers, RAG, evaluation, MLOps. Data Science case studies. System design, cloud, open source. Maintain German; begin Dutch/Spanish lightly.</p></div>
+  <div class="year"><b>2030</b><h4>🚀 Ship to the world</h4><p id="roadmap2030">Production systems, architecture, security, observability, advanced projects, internships/jobs, international applications. Develop a personal visual style across photography, editing, graphic design and digital art; finish a full book draft.</p></div>
+  <div class="year"><b>2031</b><h4>🌟 Your own path</h4><p id="roadmap2031">Specialize based on real work and market feedback. Lead projects, mentor, deepen one technical niche. Publish/submit your book, travel when possible, sustain health and relationships.</p></div>
+ </div>
+ <div class="note">تنبيه مهني: الوصول لمستوى Senior في أربعة تخصصات خلال سنتين مش هدف واقعي مضمون؛ الـSenior محتاج خبرة Production وOwnership وقرارات هندسية. هدف أول سنتين: أساس قوي + مشاريع حقيقية + جاهزية لوظائف Entry-level/Junior، والتقدم بعد كده حسب الخبرة الفعلية.</div>
+ </div>
+</section>
+<section id="skills" class="tabcontent hidden">
+ <div class="panel"><h3>Character skill tree</h3><div class="hint">المستويات هنا تمثل مراحل الخطة، مش حكم على قيمتك أو قدراتك.</div><div id="skilllist"></div></div>
+ <div class="panel" style="margin-top:16px"><h3>Side quests & life skills</h3><div class="goalgrid" id="goals"></div></div>
+</section>
+<section id="content" class="tabcontent hidden">
+ <div class="panel">
+  <div class="sectionhead"><div><h3>🎀 Content Studio · Personal Brand</h3><div class="hint">مسار عملي يحوّل التعلم لمحتوى عن شغلك، شخصيتك، اهتماماتك ورحلة النمو — من غير ضغط نشر يومي.</div></div><span class="chip">2h / week · first 4 months</span></div>
+  <div class="note"><b>قاعدة المسار:</b> اتعلمي حاجة وطبّقيها فورًا. الكورسات المتشابهة متحطوطة كـ optional/alternative عشان ما تكرريش نفس المهارة. المحتوى عن التعافي مشاركة تجربة شخصية، مش علاج أو نصيحة طبية؛ شاركي بالقدر اللي يحافظ على خصوصيتك.</div>
+  <div class="roadmap" style="grid-template-columns:repeat(4,1fr)">
+   <div class="year"><b>Month 1</b><h4>✍️ Voice & Story</h4><p>Personal Branding basics + storytelling + writing. Output: 10 ideas, 3 short stories, 2 written drafts.</p></div>
+   <div class="year"><b>Month 2</b><h4>🧭 Strategy</h4><p>Content planning, social copywriting and marketing foundations. Output: content pillars, calendar and 4 posts.</p></div>
+   <div class="year"><b>Month 3</b><h4>📸 Visuals</h4><p>Mobile photography, Reels, framing and editing. Output: 20 photos, 3 short videos.</p></div>
+   <div class="year"><b>Month 4</b><h4>🎬 Publish & Learn</h4><p>Video editing, AI-assisted creation, analytics and communication. Output: 5 posts + 2 video diaries + review.</p></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><h3>🗓️ almentor study sequence · 2027</h3><div class="hint">الترتيب المقترح للمذاكرة. الكورسات Core هي الأساس، والـOptional تتاخد فقط لو محتاجة تعمق أو بديل؛ مش مطلوب تخلصي كل المكتبة قبل ما تطبقي.</div><div class="roadmap" style="grid-template-columns:repeat(3,1fr)">
+  <div class="year"><b>Q1 · Jan–Mar</b><h4>🎀 Brand & Communication</h4><p>Personal Branding → تسويق وكتابة المحتوى الإلكتروني → Master Storytelling → Social Media Marketing → Emotional Intelligence → Effective Communication.</p></div>
+  <div class="year"><b>Q2 · Apr–Jun</b><h4>📸 Visual Creation</h4><p>Mobile Photography Using Natural Light → Photography Basics → Graphic Design & AI Part 1 → Canva → Premiere Pro. Build a small visual portfolio.</p></div>
+  <div class="year"><b>Q3 · Jul–Sep</b><h4>🧠 Health & AI Literacy</h4><p>Stress Management → Nutrition & the 6 pillars of healthy life → AI for Professionals → Practical AI and Prompt Engineering.</p></div>
+  <div class="year"><b>Q4 · Oct–Dec</b><h4>💻 Career Support</h4><p>Front-End Developer OR Professional Data Analyst (اختاري حسب احتياج المسار التقني والوقت) → Project Management Diploma.</p></div>
+  <div class="year"><b>Optional · Later</b><h4>✨ Deepening</h4><p>Graphic Design & AI Part 2, Communication Strategies, Emotional Intelligence in Leadership, Scrum and the extra nutrition course.</p></div>
+  <div class="year"><b>Rule</b><h4>🌷 Learn → Apply</h4><p>بعد كل كورس اعملي تطبيقًا صغيرًا: منشور، تصميم، فيديو، مشروع، أو عادة عملية. لا تجمعي شهادات بلا مخرجات.</p></div>
+ </div><div class="note"><b>تنظيم مهم:</b> Front-End Developer وProfessional Data Analyst برنامجان طويلان؛ لا تدرسيهما معًا لمجرد وجودهما في المكتبة. اختاري الأول لو الأولوية لتطوير الويب، والثاني لو محتاجة تقوية تحليل البيانات. أما تخصص AI/ML الأساسي فيستمر من مصادره المتخصصة خارج almentor.</div></div>
+ <div class="panel" style="margin-top:16px"><h3>Course library · Yanfaa + almentor</h3><div class="hint">كل الكورسات اللي اخترناها للخطتين موجودة هنا. علّمي الكورس كمكتمل بعد ما تذاكريه؛ التقدم بيتحفظ على نفس الجهاز والمتصفح. Core = أولوية، Optional = اختياري/بديل أو مؤجل.</div><div id="courseProgress" class="note"></div><div id="courseList"></div></div>
+ <div class="panel" style="margin-top:16px"><h3>🎯 Your content pillars</h3><div class="goalgrid">
+  <div class="goal"><div class="emoji">💻</div><b>The Engineer</b><span>AI / Software / Data learning in public, projects, mistakes, lessons and career growth.</span></div>
+  <div class="goal"><div class="emoji">🌷</div><b>The Person</b><span>Books, music, art, languages, culture, routines and everyday observations.</span></div>
+  <div class="goal"><div class="emoji">🦋</div><b>The Becoming</b><span>Self-awareness, boundaries, habits and personal growth, with healthy privacy boundaries.</span></div>
+ </div><div class="note">اقتراح نشر مستدام: 2–3 منشورات أسبوعيًا كحد أقصى في البداية. LinkedIn للمحتوى المهني، Instagram للمحتوى الشخصي/المرئي، وYouTube لاحقًا للفيديوهات الطويلة. مش مطلوب تفتحي كل المنصات مرة واحدة.</div></div>
+</section>
+<section id="settings" class="tabcontent hidden">
+ <div class="panel"><h3>Make the plan yours</h3><div class="hint">غيّري وقت المذاكرة الأساسي. الجدول اليومي هيتولد من جديد تلقائيًا، والتقدم المحفوظ هيفضل موجود.</div>
+ <div class="settings"><label>Tech hours / weekday<br><input id="techhrs" type="number" min="0" max="8" step=".5" value="2.5"></label>
+ <label>German hours / weekday<br><input id="dehrs" type="number" min="0" max="6" step=".25" value="1.5"></label>
+ <label>Daily English minutes<br><input id="enmins" type="number" min="0" max="120" step="5" value="20"></label>
+ <button class="softbtn" id="saveSettings">Save schedule</button></div>
+ <div class="note">تقدير البداية: 2.5 ساعة تقنية + 1.5 ساعة ألماني في أيام الأسبوع، مع أيام أخف للراحة والهوايات. لو ده أكتر من وقتك الحقيقي، عدّليه. للوصول إلى B2 من الصفر قد تحتاجي وقتًا مكثفًا أطول من 6 شهور، والاختبار الحقيقي هو الأداء في Lesen/Hören/Schreiben/Sprechen.</div>
+ <button class="softbtn" id="reset" style="margin-top:12px;background:#fff0f3;color:#b87591">Reset all progress</button>
+ </div>
+</section>
+<div class="footer">made with ♡ for your future self · Bunny's Plan</div>
+</div>
+<script>
+const START='2027-01-01', END='2031-12-31';
+const $=id=>document.getElementById(id);
+const state=JSON.parse(localStorage.getItem('bunnyPlan')||'{}');
+state.done=state.done||{}; state.settings=state.settings||{tech:2.5,de:1.5,en:20};
+function save(){localStorage.setItem('bunnyPlan',JSON.stringify(state));updateStats()}
+function parseDate(s){return new Date(s+'T12:00:00')}
+function dateStr(d){return d.toISOString().slice(0,10)}
+function yearOf(s){return Number(s.slice(0,4))-2026}
+function phase(s){let y=yearOf(s);return ['','FOUNDATION','BUILDER','DEEP DIVE','PRODUCTION','MASTERY'][y]||'QUEST'}
+function germanMinutes(y,weekday){let base=y<=2?state.settings.de*60:[0,0,0,45,35,30][y];return weekday===0?Math.round(base*.55):base}
+function techMinutes(y,weekday){let base=[0,state.settings.tech*60, state.settings.tech*60,120,90,90][y];return weekday===0?Math.round(base*.45):base}
+function tasksFor(s){
+ const d=parseDate(s), dow=d.getDay(), y=yearOf(s), weekend=dow===0||dow===6;
+ let tasks=[];
+ const add=(name,mins,detail,kind)=>{if(mins>0)tasks.push({name,mins,detail,kind})};
+ let tech=techMinutes(y,dow), de=germanMinutes(y,dow);
+ let techTopic=[
+  'C++ / Problem Solving / CS fundamentals',
+  'Full Stack: TypeScript, React, FastAPI, PostgreSQL',
+  'AI + Data: Python, ML, PyTorch, data projects',
+  'AI Engineering: RAG, agents, evaluation, MLOps',
+  'Production engineering: architecture, cloud, security',
+ ][y-1];
+ if(dow===0){add('Weekly reset + plan',30,'Review wins, plan the next week, adjust workload.','life');add('Light technical review',tech,'Revise notes or fix one small issue; no heavy new topic.','tech');}
+ else add(weekend?'Portfolio / project build':'Technical main quest',tech,techTopic+' · Learn → implement → commit to GitHub.','tech');
+ add(dow===6?'German speaking session':'German quest',de,(y<=2?'Course + vocabulary + listening + speaking/writing.':'Maintain B2 and build fluency; rotate all four skills.'),'german');
+ if(dow!==0)add('English maintenance',state.settings.en,'Reading, listening, speaking or technical vocabulary.','language');
+ if([1,3,5].includes(dow))add('Strength training / movement',60,'Gym session or beginner strength workout; warm up and recover.','fitness');
+ else if(dow===6)add('Walk + mobility',35,'Easy walk, stretching or swimming when available.','fitness');
+ if(dow===2)add('Creative hobby',35,'Rotate crochet, sewing, traditional drawing or one musical instrument. Keep it playful and focus on one activity at a time.','creative');
+ if(dow===4)add('Visual arts practice',45,'Rotate photography, photo/video editing, graphic design and digital art. Make one small study or personal piece; this is a hobby track, not a posting requirement.','creative');
+ if(dow===5)add('Culture quest',50,'Film / album / book / game / painting: explore and write a few notes.','culture');
+ if(dow===0||dow===4)add('Life skills quest',35,'Cooking, cleaning, first aid learning, budgeting or home skills.','life');
+ if(dow===2)add('Reading / writing',30,'Read a book or work on your own book draft.','creative');
+ if(dow===6)add('Swimming / sport / outdoor quest',45,'Rotate swimming, martial arts basics, horse riding, archery or dance when accessible.','fitness');
+ add('Daily care & values',20,'Teeth, skincare/hair basics, tidy space, reflection and personal faith routine.','life');
+ if(dow===5)add('Kindness side quest',15,'Feed street cats safely when practical; small acts of kindness.','life');
+ // Content Studio: 90 minutes split across two weekly sessions during the first four months of 2027.
+ if(s>='2027-01-01' && s<='2027-04-30' && dow===3)add('Content Studio · Learn & write',30,'Complete the scheduled lesson and turn one idea into a short draft. Open the Content Studio tab for the course sequence.','creative');
+ if(s>='2027-01-01' && s<='2027-04-30' && dow===6)add('Content Studio · Create',60,'Practice the current month skill: write, photograph, record or edit. Save one small portfolio output.','creative');
+ return tasks.filter(t=>t.mins>0);
+}
+const emoji={tech:'💻',german:'🇩🇪',language:'🌍',fitness:'🏋️',creative:'🎨',culture:'🎧',life:'🌷'};
+function renderDay(){
+ let s=$('date').value;if(!s)return;let d=parseDate(s), y=yearOf(s);
+ $('phasechip').textContent='YEAR '+y+' · '+phase(s);
+ $('daytitle').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ $('daydesc').textContent=y===1?'Build your foundations. Consistency beats intensity.':y===2?'Build and ship real projects while strengthening German.':y===3?'Go deeper and choose what genuinely excites you.':y===4?'Turn skills into production experience and opportunities.':'Consolidate your path and make it sustainable.';
+ let tasks=tasksFor(s).concat((state.customTasks||[]).filter(t=>t.date===s).map(t=>({...t,custom:true}))).map((t,i)=>{let key=s+'_'+i;return {...t,_key:key,...(state.dayOverrides[key]||{})}}).filter(t=>!state.hiddenDayTasks[t._key]), html='',total=0;
+ tasks.forEach(t=>{total+=t.mins;let key=t._key,done=!!state.done[key];html+=`<div class="task ${done?'done':''}"><input type="checkbox" ${done?'checked':''} data-key="${key}" data-min="${t.mins}"><div class="taskbody"><div class="taskname">${emoji[t.kind]||'✧'} ${t.name}</div><div class="taskmeta">${t.detail||''}</div><div class="actions"><button class="mini" onclick="editDayTask('${s}','${key}')">Edit</button><button class="mini danger" onclick="removeDayTask('${s}','${key}')">Remove</button><button class="mini" onclick="splitDayTask('${s}','${key}')">Split</button></div></div><div class="minutes">${t.mins>=60?(t.mins/60).toFixed(t.mins%60?1:0)+'h':t.mins+'m'}</div></div>`});
+ $('tasks').innerHTML=html;$('dayhours').textContent=(total/60).toFixed(1)+'h';
+ document.querySelectorAll('#tasks input').forEach(cb=>cb.addEventListener('change',e=>{let k=e.target.dataset.key;if(e.target.checked)state.done[k]=true;else delete state.done[k];save();renderDay()}));
+}
+function updateStats(){
+ let keys=Object.keys(state.done),xp=keys.length*20,level=Math.floor(xp/100)+1,into=xp%100;
+ $('totalxp').textContent=xp;$('completed').textContent=keys.length;$('level').textContent='LV. '+level;$('xp').textContent=into;$('nextxp').textContent=100-into;$('xpbar').style.width=into+'%';
+ $('rank').textContent=level<5?'Bunny Beginner':level<15?'Skill Explorer':level<30?'Quest Master':'Legendary Bunny';
+ let days=[...new Set(keys.map(k=>k.split('_')[0]))].sort();let streak=0,cur=new Date();cur.setHours(12,0,0,0);
+ for(let i=0;i<days.length+1;i++){let ds=dateStr(cur);if(days.includes(ds)){streak++;cur.setDate(cur.getDate()-1)}else break}
+ $('streak').textContent=streak+' days';
+ let cats=['tech','german','fitness','creative','culture','life'];
+ let counts={};keys.forEach(k=>{let idx=Number(k.split('_')[1]);}); 
+}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+function move(n){let d=parseDate($('date').value);d.setDate(d.getDate()+n);let s=dateStr(d);if(s>=START&&s<=END){$('date').value=s;renderDay()}}
+$('today').onclick=()=>{let n=new Date(),s=dateStr(n);$('date').value=s<START?START:s>END?END:s;renderDay()};
+$('date').onchange=renderDay;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tabcontent').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));if(b.dataset.tab==='planner')renderPlanner();});
+const skillData=[
+ ['Software Engineering','💻','2027–2031','Programming, data structures, Git, Linux, testing, architecture, cloud and production practices.'],
+ ['Full Stack Development','🧩','2027–2028+','HTML/CSS/JS → TypeScript/React → FastAPI/PostgreSQL → deploy real products.'],
+ ['AI Engineering','🤖','2028–2031','ML foundations, PyTorch, Transformers, LLM apps, RAG, agents, evaluation and MLOps.'],
+ ['Data Science','📊','2028–2030','Statistics, Python, Pandas, visualization, ML, experiments and communication.'],
+ ['German','🇩🇪','2027–2028 target','A1 → A2 → B1 → B2, then maintenance and fluency. Adapt to your starting level.'],
+ ['English + other languages','🌍','All five years','Maintain English; add Dutch/Spanish/Japanese/Korean gradually, one at a time.'],
+ ['Strength & health','🏋️','All five years','Strength training, mobility, swimming, nutrition, sleep and sustainable routines.'],
+ ['Creative arts & crafts','🧶','All five years','Crochet, sewing and traditional drawing; explore one craft at a time.'],
+ ['Visual arts','📷','2027 foundation · ongoing','Learn photography as a hobby, photo/video editing, graphic design and digital art. Practice composition, light, color, typography and visual storytelling; build a personal portfolio at your own pace.'],
+ ['Music','🎹','2028 onward','Choose one instrument first; guitar, piano or drums.'],
+ ['Writing','✍️','2027–2031','Plan, draft, revise and work toward publishing your book.'],
+ ['Culture & intellect','♟️','All five years','Books, films, music, games, art, chess, astronomy and broad science literacy.'],
+ ['Life & values','🌷','All five years','Cooking, cleaning, first aid, emotional skills, kindness, faith and travel planning.'],
+ ['Personal Branding & Content','🎀','2027 foundation · ongoing','Storytelling, writing, strategy, photography, Reels, editing, AI-assisted creation and publishing. Build a body of work around engineering, personhood and becoming.']
+];
+$('skilllist').innerHTML=skillData.map((s,i)=>`<div class="skill"><div class="skilltop"><span>${s[1]} ${s[0]}</span><small>${s[2]}</small></div><div class="hint" style="margin-top:5px">${s[3]}</div><div class="bar"><span style="width:${[15,10,5,5,12,5,12,8,3,5,10,10,5][i]}%"></span></div></div>`).join('');
+const goals=[
+ ['🧶','Crochet & sewing','Start with one craft; finish small projects.'],
+ ['🎨','Traditional drawing','Short practice sessions; build a sketchbook.'],
+ ['📷','Photography hobby','Learn composition, lighting, exposure and visual storytelling; practice with whatever camera or phone you have.'],
+ ['🎞️','Photo & video editing','Learn color correction, retouching, cuts, pacing, sound and exporting; start with beginner-friendly tools.'],
+ ['🖥️','Graphic design','Explore typography, layout, color theory, hierarchy, branding and poster/social design.'],
+ ['🪄','Digital art','Learn digital sketching, brushes, layers, shading, color and finished illustrations.'],
+ ['🎸','Music','Pick one instrument before adding another.'],
+ ['📖','Publish a book','Outline → draft → revise → submit/publish.'],
+ ['♟️','Chess & brain','Learn principles, puzzles and regular games.'],
+ ['🏊','Sports','Swimming, martial arts, parkour basics, dance and riding/archery when possible.'],
+ ['🍳','Life skills','Cooking, cleaning, home care and first aid.'],
+ ['🧠','Emotional skills','Reflection, communication, boundaries and support when needed.'],
+ ['🐈','Kindness','Help street cats safely and consistently when possible.'],
+ ['🌌','Science & culture','Astronomy, science, books, films, music, games and art.'],
+ ['🧳','Travel','Save, research and plan trips when budget/time allow.'],
+ ['🌿','Care & habits','Sleep, nutrition, dental care, skincare and haircare basics.']
+];
+$('goals').innerHTML=goals.map(g=>`<div class="goal"><div class="emoji">${g[0]}</div><b>${g[1]}</b><span>${g[2]}</span></div>`).join('');
+
+const courses=[
+ // Yanfaa · content and personal brand
+ ['Yanfaa · Brand & storytelling','Personal Branding','Core','أساسيات بناء الهوية المهنية والشخصية وتحديد الرسالة والجمهور.'],
+ ['Yanfaa · Brand & storytelling','Stop Selling Start Storytelling','Core','تحويل المواقف والتجارب إلى حكايات مفهومة ومؤثرة.'],
+ ['Yanfaa · Brand & storytelling','أساسيات الكتابة 1','Core','تدريب تأسيسي على صياغة الأفكار والجمل.'],
+ ['Yanfaa · Brand & storytelling','أساسيات الكتابة 2 و3','Optional','تدريب أعمق على الكتابة والسرد؛ خديهم بعد الجزء الأول.'],
+ ['Yanfaa · Content strategy','أساسيات المحتوى للمبتدئين','Core','Brainstorming وContent Calendar وتخطيط المحتوى.'],
+ ['Yanfaa · Content strategy','أساسيات كتابة المحتوى للسوشيال ميديا','Core','كتابة منشورات مناسبة للمنصات المختلفة.'],
+ ['Yanfaa · Content strategy','فن صناعة المحتوى','Core','مبادئ صناعة المحتوى من الفكرة للتقديم.'],
+ ['Yanfaa · Content strategy','أساسيات كتابة المحتوى التسويقي','Core','Copywriting ورسائل واضحة.'],
+ ['Yanfaa · Content strategy','Fundamentals of Social Media Marketing','Optional','فهم المنصات والجمهور والتوزيع وقياس الأداء.'],
+ ['Yanfaa · Visual content','Mobile Photography','Core','تكوين الصورة والإضاءة والتصوير بالموبايل.'],
+ ['Yanfaa · Visual content','Reels From Scratch To Screen','Core','الفكرة والـscript والتصوير والمونتاج وتحليل الفيديو القصير.'],
+ ['Yanfaa · Visual content','Low Budget Content Creation','Core','صناعة محتوى بإمكانيات بسيطة.'],
+ ['Yanfaa · Visual content','Mobile Photography learning path','Optional','مسار تجميعي؛ بديل عن تكرار كورسات التصوير المنفصلة.'],
+ ['Yanfaa · Visual content','Canva / Graphic Design basics','Optional','أغلفة وcarousels وقوالب بصرية متناسقة.'],
+ ['Yanfaa · Editing & publishing','CapCut Video Editing','Core','مونتاج الفيديوهات القصيرة.'],
+ ['Yanfaa · Editing & publishing','أساسيات المونتاج والصوت لصانعي المحتوى','Core','الصوت والإيقاع والقص وتنظيف التسجيل.'],
+ ['Yanfaa · Editing & publishing','صناعة المحتوى المرئي','Optional','توسيع فهم الفيديو والصورة.'],
+ ['Yanfaa · Editing & publishing','كيف تنشئ محتوى سريع الانتشار','Optional','فهم عوامل الانتشار من غير مطاردة الترند.'],
+ ['Yanfaa · Editing & publishing','Content Creation By AI','Core','استخدام AI للعصف الذهني والمسودات والمرئيات مع مراجعة بشرية.'],
+ ['Yanfaa · Editing & publishing','Adobe Premiere Editing','Optional','ترقية للمونتاج والفيديوهات الأطول.'],
+ ['Yanfaa · Editing & publishing','المونتاج ببرنامج DaVinci','Optional','بديل متقدم لـPremiere؛ مش مطلوب تتعلمي الاتنين.'],
+ ['Yanfaa · Communication & growth','Emotional Intelligence & Social Intelligence','Core','وعي بالمشاعر والتواصل والتعاطف وتنظيم الانفعال.'],
+ ['Yanfaa · Communication & growth','إدارة الصراعات','Optional','التعامل مع الاختلافات في العمل والعلاقات.'],
+ ['Yanfaa · Communication & growth','اتخاذ القرارات الاستراتيجية','Optional','تقييم البدائل واتخاذ قرارات واعية.'],
+ ['Yanfaa · Freelance & AI','Freelancer','Optional','مفيد لو هتقدمي خدمات محتوى أو تصميم بشكل مستقل.'],
+ ['Yanfaa · Freelance & AI','Prompt Engineering','Optional','كتابة prompts واضحة واستخدام أدوات AI بكفاءة.'],
+ ['Yanfaa · Freelance & AI','YouTube Content Creation learning path','Optional','مسار شامل؛ اختاريه بدل تجميع أجزاء متكررة لو مناسب لمستواكي.'],
+ // almentor · personal brand and communication
+ ['almentor · Personal brand','دليلك لبناء علامة تجارية شخصية قوية','Core','تحديد هويتك ورسالتك والجمهور والتموضع المهني. · 1س 58د'],
+ ['almentor · Personal brand','تسويق وكتابة المحتوى الإلكتروني','Core','أساسيات التسويق الرقمي وكتابة المحتوى. · 1س 37د'],
+ ['almentor · Personal brand','Master Storytelling in Presentations','Core','تقديم الأفكار والتجارب بطريقة جذابة. · 1س 42د'],
+ ['almentor · Personal brand','Social Media Marketing','Core','تخطيط التسويق على منصات التواصل. · 1س 44د'],
+ ['almentor · Personal brand','Building a Personal Brand Using AI','Optional','تطبيقات AI في بناء الهوية الشخصية. · 58د'],
+ ['almentor · Personal brand','احتراف صناعة المحتوى بالذكاء الاصطناعي','Core','استخدام AI في مراحل إنتاج المحتوى. · 1س 39د'],
+ // almentor · visual arts
+ ['almentor · Photography & design','Mobile Photography Using Natural Light','Core','الإضاءة الطبيعية وتكوين الصورة بالموبايل. · 1س 17د'],
+ ['almentor · Photography & design','Learn the Basics of Photography & Getting Your First Client','Core','أساسيات الكاميرا والعدسات والإضاءة والتصوير كخدمة. · 1س 54د'],
+ ['almentor · Photography & design','التصميم الجرافيكي والذكاء الاصطناعي - الجزء الأول','Core','مبادئ التصميم والألوان والتكوين وأدوات التصميم. · 3س 13د'],
+ ['almentor · Photography & design','احترف تصميم الجرافيك بواسطة كانفا','Core','تصميم منشورات وعروض وفيديوهات وقوالب. · 3س 31د'],
+ ['almentor · Photography & design','Learn the Montage With Adobe Premiere Pro','Core','المونتاج والصوت وتصحيح الألوان والتصدير. · 2س 40د'],
+ ['almentor · Photography & design','التصميم الجرافيكي والذكاء الاصطناعي - الجزء الثاني','Optional','مشاريع وهوية بصرية وحملات ومعرض أعمال. · 7س 5د'],
+ // almentor · emotional and social skills
+ ['almentor · Personal growth','Emotional Intelligence','Core','الوعي الذاتي وإدارة المشاعر والتعاطف والعلاقات. · 2س 15د'],
+ ['almentor · Personal growth','فن إدارة الضغوطات','Core','فهم الضغط واستراتيجيات التعامل معه. · 2س 15د'],
+ ['almentor · Personal growth','Effective Communication Skills','Core','مهارات التواصل الفعال. · 1س 34د'],
+ ['almentor · Personal growth','Communication Strategies','Optional','تطوير استراتيجيات التواصل. · 1س 14د'],
+ ['almentor · Personal growth','Emotional Intelligence in Leadership','Optional','تطبيق الذكاء العاطفي في القيادة. · 4س 3د'],
+ // almentor · tech and AI
+ ['almentor · Tech support','Professional Data Analyst','Core','Statistics وExcel وPower BI وTableau وPostgreSQL وPython وR. · 41س 26د'],
+ ['almentor · Tech support','Front-End Developer','Core','HTML وCSS وJavaScript وReact. · 28س 26د'],
+ ['almentor · Tech support','تطوير تطبيقات الويب باستخدام الذكاء الاصطناعي','Optional','تطبيقات ويب وReact وAngular وBlazor وLLMs وAI Agents. · 7س 49د'],
+ ['almentor · Tech support','AI for Professionals: From Basics to Real-world Applications','Core','فهم تطبيقات AI العملية. · 5س 18د'],
+ ['almentor · Tech support','Practical AI and Prompt Engineering','Core','تطبيقات عملية للـAI وPrompt Engineering. · 1س 46د'],
+ // almentor · health and life skills
+ ['almentor · Health & lifestyle','التغذية والمحاور الـ6 للحياة الصحية','Core','أساسيات التغذية والنوم والتمرين والعادات الصحية. · 1س 52د'],
+ ['almentor · Health & lifestyle','صمم برنامجك الغذائي الخاص','Optional','فهم المغذيات والوجبات والتغذية حول التمرين. · 4س 6د'],
+ ['almentor · Health & lifestyle','Key Players to Wellness','Optional','العادات الصحية والتوازن العام. · 3س 10د'],
+ // almentor · project management
+ ['almentor · Project management','دبلومة إدارة المشاريع','Core','إدارة الوقت والنطاق والميزانية والمخاطر. · 7س 52د'],
+ ['almentor · Project management','Agile Scrum Framework For Project Management','Optional','فهم Agile وScrum. · 2س 18د'],
+ ['almentor · Project management','خطوة بخطوة لاحتراف إدارة المشروعات','Optional','مادة إضافية؛ قد تتداخل مع دبلومة إدارة المشاريع. · 4س 12د']
+];
+state.courseDone=state.courseDone||{};
+function renderCourses(){
+ const done=Object.values(state.courseDone).filter(Boolean).length;
+ $('courseProgress').innerHTML=`<b>${done} / ${courses.length} courses completed</b> · ${Math.round(done/courses.length*100)}%`;
+ $('courseList').innerHTML=courses.map((c,i)=>`<div class="skill"><div class="skilltop"><span>${c[1]}</span><span class="chip">${c[2]}</span></div><div class="hint" style="margin-top:5px"><b>${c[0]}</b> · ${c[3]}</div><button class="softbtn" style="margin-top:8px" data-course="${i}">${state.courseDone[i]?'✓ Completed · undo':'Mark as completed'}</button></div>`).join('');
+ $('courseList').querySelectorAll('[data-course]').forEach(btn=>btn.onclick=()=>{const i=btn.dataset.course;state.courseDone[i]=!state.courseDone[i];save();renderCourses()});
+}
+renderCourses();
+
+$('techhrs').value=state.settings.tech;$('dehrs').value=state.settings.de;$('enmins').value=state.settings.en;
+$('saveSettings').onclick=()=>{state.settings={tech:Math.max(0,Math.min(8,Number($('techhrs').value)||0)),de:Math.max(0,Math.min(6,Number($('dehrs').value)||0)),en:Math.max(0,Math.min(120,Number($('enmins').value)||0))};save();renderDay();alert('Schedule updated ✿')};
+
+// Editable planner data. Custom records are separate from the original template so the user can always restore the defaults.
+state.customGoals=state.customGoals||[];state.customSkills=state.customSkills||[];state.customTasks=state.customTasks||[];state.annualPlan=state.annualPlan||{};state.dayOverrides=state.dayOverrides||{};state.hiddenDayTasks=state.hiddenDayTasks||{};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function hoursLabel(h){return h>=24?(h/24).toFixed(1)+' days':h.toFixed(1)+'h'}
+function renderPlanner(){
+ $('pGoalCount').textContent=state.customGoals.length;$('pTaskCount').textContent=state.customTasks.length;
+ const weekMap={};state.customTasks.forEach(t=>{let d=new Date(t.date+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));let k=d.toISOString().slice(0,10);weekMap[k]=(weekMap[k]||0)+(Number(t.mins)||0)});const week=Math.max(0,...Object.values(weekMap))/60;
+ $('pHours').textContent=week.toFixed(1)+'h';
+ const upcoming=state.customGoals.filter(g=>g.date).sort((a,b)=>a.date.localeCompare(b.date))[0];$('pNext').textContent=upcoming?upcoming.date.slice(5):'—';
+ $('plannerAdvice').textContent=week>25?'الجدول المضاف وحده فيه أكثر من 25 ساعة. راجعي الحمل الأسبوعي قبل إضافة مهام أخرى.':week>12?'عندك حمل أسبوعي ملحوظ؛ حافظي على وقت للمراجعة والراحة.':'ابدئي بحمل قابل للاستمرار. الأرقام تقديرية وتتغير لما تسجلي ساعاتك الفعلية.';
+ $('customGoals').innerHTML=state.customGoals.map((g,i)=>{let effort=Number(g.hours)||state.customSkills.reduce((a,x)=>a+Number(x.hours||0),0);let weekly=Math.max(1,Number(g.weekly)||8);let weeks=effort?Math.ceil(effort/weekly):0;let eta=new Date();eta.setDate(eta.getDate()+weeks*7);return `<div class="planner-item"><div class="skilltop"><b>${esc(g.name)}</b><span class="chip">${esc(g.priority)}</span></div><div class="hint">Target: ${esc(g.date||'No date')} · ${esc(g.status||'Active')}</div><div class="forecast">${effort?`Estimated effort ${effort}h at ${weekly}h/week → about ${weeks} weeks (around ${eta.toLocaleDateString('en-GB')}).`:'Add skills or an effort estimate to calculate a finish window.'}</div><div class="actions"><button class="mini" onclick="editGoal(${i})">Edit</button><button class="mini" onclick="moveGoal(${i},-1)">↑</button><button class="mini" onclick="moveGoal(${i},1)">↓</button><button class="mini danger" onclick="removeGoal(${i})">Remove</button></div></div>`}).join('')||'<div class="hint" style="margin-top:12px">لسه مفيش أهداف مضافة. ابدئي بهدف واحد واضح.</div>';
+ $('customSkills').innerHTML=state.customSkills.map((x,i)=>{let weeks=x.weekly>0?Math.ceil(x.hours/x.weekly):0;let end=new Date();end.setDate(end.getDate()+weeks*7);let date=end.toLocaleDateString('en-GB');return `<div class="planner-item"><div class="skilltop"><b>${esc(x.name)}</b><span class="chip">${x.hours}h estimated</span></div><div class="hint">${esc(x.outcome||'Outcome not specified')} · ${x.weekly}h/week · estimate ${weeks} weeks (around ${date})</div><div class="forecast">After this skill: ${esc(abilityFor(x.name))}</div><div class="actions"><button class="mini" onclick="scheduleSkill(${i})">Schedule it</button><button class="mini" onclick="editSkill(${i})">Edit</button><button class="mini" onclick="moveSkill(${i},-1)">↑</button><button class="mini" onclick="moveSkill(${i},1)">↓</button><button class="mini danger" onclick="removeSkill(${i})">Remove</button></div></div>`}).join('')||'<div class="hint" style="margin-top:12px">ضيفي مهارة عشان يظهر تقدير وقتها ومخرجاتها.</div>';
+ $('customTaskList').innerHTML=state.customTasks.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(t=>`<div class="planner-item"><div class="skilltop"><b>${esc(t.name)}</b><span class="chip">${t.mins} min</span></div><div class="hint">${t.date} · ${esc(t.kind)}</div><div class="actions"><button class="mini" onclick="editCustomTask('${t.id}')">Edit</button><button class="mini danger" onclick="deleteCustomTask('${t.id}')">Remove</button><button class="mini" onclick="splitCustomTask('${t.id}')">Split into sessions</button></div></div>`).join('')||'<div class="hint" style="margin-top:12px">مفيش مهام مخصصة لسه.</div>';
+ $('annualEditor').innerHTML=[2027,2028,2029,2030,2031].map(y=>`<div class="annualbox"><b>${y}</b><textarea class="field" id="annual${y}" placeholder="اكتبي أهداف السنة ومشاريعها ومهاراتها...">${esc(state.annualPlan[y]||'')}</textarea></div>`).join('');
+ renderProjectIdeas();[2027,2028,2029,2030,2031].forEach(y=>{let el=$('roadmap'+y);if(el&&state.annualPlan[y])el.textContent=state.annualPlan[y]});
+}
+function abilityFor(n){let s=n.toLowerCase();if(/react|front.?end|javascript|typescript/.test(s))return 'Build responsive interactive interfaces, connect APIs, manage state, and deploy a frontend.';if(/python|fastapi|backend|sql|database/.test(s))return 'Build APIs, work with data and databases, validate inputs, test and document an application.';if(/ai|machine learning|pytorch|llm|rag/.test(s))return 'Train or integrate models, evaluate outputs, build a practical AI feature and explain its limitations.';if(/photo|تصوير/.test(s))return 'Create intentional photos using composition, light, exposure and a consistent visual style.';if(/design|رسم|art|كانفا/.test(s))return 'Create polished visual assets with hierarchy, color, typography and a coherent design system.';if(/german|لغة|english/.test(s))return 'Use the language in increasingly independent listening, reading, speaking and writing tasks.';if(/writing|كتابة|content/.test(s))return 'Plan, draft, edit and publish clear content for a defined audience and purpose.';return 'Demonstrate the skill independently in a practical task, document your process and build a small portfolio artifact.'}
+function projectIdeas(n){let s=n.toLowerCase();if(/react|front.?end/.test(s))return ['Responsive personal portfolio','Task manager with filters and local persistence','Dashboard consuming a public API'];if(/python|backend|fastapi|sql/.test(s))return ['REST API with authentication and tests','Expense tracker with relational database','Deploy a documented service'];if(/ai|machine learning|pytorch|llm|rag/.test(s))return ['End-to-end prediction project with evaluation','RAG assistant with citations and test set','AI workflow with tools, logs and failure handling'];if(/photo|تصوير/.test(s))return ['20-photo themed portfolio','Portrait series using natural light','Product photo set with consistent editing'];if(/design|رسم|art|كانفا/.test(s))return ['Mini brand identity kit','Poster and social carousel series','Three-piece illustration collection'];if(/german|لغة|english/.test(s))return ['5-minute recorded presentation','Write a 300-word text and revise it','Hold a conversation and self-assess all four skills'];if(/content|writing|كتابة/.test(s))return ['Four-post content series','One researched long-form article','A short video with script and captions'];return ['Beginner guided exercise','Small independent project','Portfolio case study explaining decisions'];}
+function renderProjectIdeas(){let items=state.customSkills.slice(0,6);$('projectSuggestions').innerHTML=items.map(x=>`<div class="goal"><div class="emoji">🛠️</div><b>${esc(x.name)}</b><span><b>After learning:</b> ${esc(abilityFor(x.name))}<br><br><b>Try:</b> ${projectIdeas(x.name).map(esc).join(' · ')}</span></div>`).join('')||'<div class="hint">ضيفي مهارة عشان نقترح مشاريع مناسبة لها.</div>'}
+$('addGoal').onclick=()=>{let n=$('goalName').value.trim();if(!n)return alert('اكتبي اسم الهدف الأول.');state.customGoals.push({name:n,date:$('goalDate').value,priority:$('goalPriority').value,weekly:Number($('goalWeekly').value)||8,hours:Number($('goalHours').value)||0});$('goalName').value='';save();renderPlanner()};
+$('addSkill').onclick=()=>{let n=$('skillName').value.trim(),h=Number($('skillHours').value),w=Number($('skillWeekly').value);if(!n||h<=0||w<=0)return alert('أدخلي اسم المهارة وساعات صحيحة.');state.customSkills.push({name:n,hours:h,weekly:w,outcome:$('skillOutcome').value.trim()});$('skillName').value='';save();renderPlanner()};
+$('addTask').onclick=()=>{let n=$('taskName').value.trim(),d=$('taskDate').value,m=Number($('taskMins').value);if(!n||!d||m<5)return alert('أدخلي اسم المهمة والتاريخ والمدة.');state.customTasks.push({id:'t'+Date.now(),name:n,date:d,mins:m,kind:$('taskKind').value,detail:'Custom task added by you.'});$('taskName').value='';save();renderPlanner();if($('date').value===d)renderDay()};
+$('saveAnnual').onclick=()=>{[2027,2028,2029,2030,2031].forEach(y=>{state.annualPlan[y]=$('annual'+y).value;let el=$('roadmap'+y);if(el&&state.annualPlan[y])el.textContent=state.annualPlan[y]});save();alert('Annual plan saved ✿')};
+window.moveGoal=(i,d)=>{let j=i+d;if(j<0||j>=state.customGoals.length)return;[state.customGoals[i],state.customGoals[j]]=[state.customGoals[j],state.customGoals[i]];save();renderPlanner()};window.moveSkill=(i,d)=>{let j=i+d;if(j<0||j>=state.customSkills.length)return;[state.customSkills[i],state.customSkills[j]]=[state.customSkills[j],state.customSkills[i]];save();renderPlanner()};window.removeGoal=i=>{state.customGoals.splice(i,1);save();renderPlanner()};window.editGoal=i=>{let g=state.customGoals[i],n=prompt('Edit goal name',g.name);if(n===null)return;g.name=n;let d=prompt('Target date (YYYY-MM-DD)',g.date||'');if(d!==null)g.date=d;let h=prompt('Estimated total effort hours (0 = use all skill estimates)',g.hours||0);if(h!==null)g.hours=Math.max(0,Number(h)||0);let w=prompt('Available hours per week for this goal',g.weekly||8);if(w!==null)g.weekly=Math.max(1,Number(w)||1);save();renderPlanner()};
+window.scheduleSkill=i=>{let x=state.customSkills[i],startText=prompt('Start date (YYYY-MM-DD)','2027-01-01');if(!startText)return;let start=new Date(startText+'T12:00:00');if(isNaN(start.getTime()))return alert('Invalid date.');let perWeek=Math.max(1,Math.ceil(x.weekly)),totalSessions=Math.ceil(x.hours),days=[1,2,3,4,5,6,0],created=0;for(let w=0;created<totalSessions&&w<520;w++){for(let j=0;j<perWeek&&created<totalSessions;j++){let d=new Date(start);d.setDate(d.getDate()+w*7+days[j]);let mins=created===totalSessions-1?Math.max(5,Math.round((x.hours-Math.floor(x.hours))*60)||60):60;state.customTasks.push({id:'skill'+Date.now()+created,name:x.name+' · Session '+(created+1),date:d.toISOString().slice(0,10),mins,kind:'tech',detail:'Scheduled learning session. Finish with active practice; project: '+projectIdeas(x.name)[created%3]});created++;}}x.scheduled=true;save();renderPlanner();renderDay();alert('Skill sessions added to your calendar ✿')};
+window.removeSkill=i=>{state.customSkills.splice(i,1);save();renderPlanner()};window.editSkill=i=>{let x=state.customSkills[i];let h=prompt('Estimated learning hours',x.hours),w=prompt('Hours per week',x.weekly),o=prompt('Target outcome',x.outcome);if(h!==null&&w!==null){x.hours=Math.max(1,Number(h)||1);x.weekly=Math.max(1,Number(w)||1);x.outcome=o||'';save();renderPlanner()}};
+window.deleteCustomTask=id=>{state.customTasks=state.customTasks.filter(t=>t.id!==id);save();renderPlanner();renderDay()};window.editCustomTask=id=>{let t=state.customTasks.find(x=>x.id===id);if(!t)return;let n=prompt('Task name',t.name),d=prompt('Date YYYY-MM-DD',t.date),m=prompt('Minutes',t.mins);if(n!==null&&d!==null&&m!==null){t.name=n;t.date=d;t.mins=Math.max(5,Number(m)||5);save();renderPlanner();renderDay()}};
+window.splitCustomTask=id=>{let t=state.customTasks.find(x=>x.id===id);if(!t)return;let count=Math.max(2,Math.min(20,Number(prompt('How many sessions?',2))||2));let per=Math.ceil(t.mins/count);let start=new Date(t.date+'T12:00:00');state.customTasks=state.customTasks.filter(x=>x.id!==id);for(let i=0;i<count;i++){let d=new Date(start);d.setDate(d.getDate()+i);state.customTasks.push({...t,id:'t'+Date.now()+i,date:d.toISOString().slice(0,10),mins:i===count-1?t.mins-per*(count-1):per,name:t.name+' · Session '+(i+1)});}save();renderPlanner();renderDay()};
+window.editDayTask=(date,key)=>{let t=state.customTasks.find(x=>x.id && x.date===date && (state.customTasks.filter(z=>z.date===date).indexOf(x)+tasksFor(date).length)===Number(key.split('_')[1]));let src=t||state.dayOverrides[key]||{};let name=prompt('Task name',src.name||''),mins=prompt('Duration in minutes',src.mins||30),detail=prompt('Notes / expected result',src.detail||'');if(name!==null&&mins!==null){state.dayOverrides[key]={...src,name,mins:Math.max(5,Number(mins)||5),detail:detail||'',kind:src.kind||'other'};save();renderDay()}};
+window.removeDayTask=(date,key)=>{if(!confirm('Remove this task from this day?'))return;let idx=Number(key.split('_')[1]),baseCount=tasksFor(date).length;if(idx>=baseCount){let custom=state.customTasks.filter(t=>t.date===date);let target=custom[idx-baseCount];if(target)state.customTasks=state.customTasks.filter(t=>t.id!==target.id)}else state.hiddenDayTasks[key]=true;delete state.done[key];save();renderPlanner();renderDay()};
+window.splitDayTask=(date,key)=>{let idx=Number(key.split('_')[1]),base=tasksFor(date),custom=state.customTasks.filter(t=>t.date===date),t=idx<base.length?base[idx]:custom[idx-base.length];if(!t)return;let n=Math.max(2,Math.min(20,Number(prompt('Split into how many sessions?',2))||2));window.removeDayTaskNoConfirm(date,key);let start=new Date(date+'T12:00:00'),per=Math.ceil(t.mins/n);for(let i=0;i<n;i++){let d=new Date(start);d.setDate(d.getDate()+i);state.customTasks.push({id:'split'+Date.now()+i,name:t.name+' · Part '+(i+1),date:d.toISOString().slice(0,10),mins:i===n-1?t.mins-per*(n-1):per,kind:t.kind||'other',detail:'Split from a daily quest.'})}save();renderPlanner();renderDay()};
+window.removeDayTaskNoConfirm=(date,key)=>{let idx=Number(key.split('_')[1]),baseCount=tasksFor(date).length;if(idx>=baseCount){let custom=state.customTasks.filter(t=>t.date===date),target=custom[idx-baseCount];if(target)state.customTasks=state.customTasks.filter(t=>t.id!==target.id)}else state.hiddenDayTasks[key]=true};
+renderPlanner();
+
+$('reset').onclick=()=>{if(confirm('Reset all completed quests and XP?')){state.done={};state.courseDone={};save();renderDay();renderCourses()}};
+let now=new Date(),ns=dateStr(now);$('date').value=ns<START?START:ns>END?END:ns;
+renderDay();updateStats();
+</script>
+</body></html>
